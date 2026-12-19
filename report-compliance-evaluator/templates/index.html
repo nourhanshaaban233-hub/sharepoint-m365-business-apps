@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Evaluation</title>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff3e8;
+            color: #BF9169;
+        }
+        .container {
+            width: 40%; /* Reduced the width to make the form smaller */
+            margin: 20px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #816349;
+            margin-bottom: 20px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo img {
+            width: 300px; /* Adjust width as needed */
+            height: auto; /* Maintain aspect ratio */
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        label {
+            font-weight: bold;
+            color: #915b2c;
+        }
+        input[type="text"], input[type="password"], select {
+            width: 100%; /* Make the input fields full width */
+            padding: 10px;
+            border: 2px solid #3d2714;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #331a05;
+            box-sizing: border-box; /* Ensure padding and border are included in width */
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus, select:focus {
+            border-color: #bbada1;
+            outline: none;
+        }
+        input[type="submit"] {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            background-color: #BF9169;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            align-self: center;
+            width: 50%; /* Make the submit button smaller */
+        }
+        input[type="submit"]:hover {
+            background-color: #BF9169;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #BF9169;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #BF9169;
+            color: #ffffff;
+        }
+        tr:nth-child(even) {
+            background-color: #F2DFCE;
+        }
+        tr:hover {
+            background-color: #F2DFCE;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/Capture.PNG') }}" alt="Capture">
+        </div>
+        <h1>Report Evaluation</h1>
+
+        <form method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+
+            <label for="level">Select Level:</label>
+            <select name="level" id="level">
+                <option value="All">All</option>
+                <option value="Group">Group</option>
+                <option value="Region">Region</option>
+                <option value="BU">Business Unit</option>
+            </select>
+
+            <label for="bu_name">Business Unit:</label>
+            <select id="bu_name" name="bu_name">
+                <option value="All">All</option>
+                {% for bu in business_units %}
+                <option value="{{ bu.business_unit_name }}">{{ bu.business_unit_name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="department_id">Department:</label>
+            <select id="department_id" name="department_id">
+                {% for dept in departments %}
+                <option value="{{ dept.department_name }}">{{ dept.department_name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="region_id">Region:</label>
+            <select id="region_id" name="region_id">
+                {% for reg in regions %}
+                <option value="{{ reg.region_name }}">{{ reg.region_name }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="submit" value="View content plan">
+        </form>
+    </div>
+</body>
+</html>

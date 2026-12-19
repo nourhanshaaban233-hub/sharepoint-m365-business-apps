@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharePoint Smart Document Uploader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0078d7;
+            --primary-dark: #106ebe;
+            --primary-light: #e5f2ff;
+            --primary-extra-light: #f5faff;
+            --success: #107c10;
+            --success-light: #dff6dd;
+            --error: #d83b01;
+            --error-light: #fed9cc;
+            --warning: #ffaa44;
+            --warning-light: #fff4e5;
+            --text-primary: #323130;
+            --text-secondary: #605e5c;
+            --text-tertiary: #a19f9d;
+            --border: #edebe9;
+            --border-dark: #d2d0ce;
+            --background: #ffffff;
+            --hover: #f3f2f1;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+    
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--background);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 24px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54 0H6C2.686 0 0 2.686 0 6v48c0 3.314 2.686 6 6 6h48c3.314 0 6-2.686 6-6V6c0-3.314-2.686-6-6-6zM6 2h48c2.206 0 4 1.794 4 4v48c0 2.206-1.794 4-4 4H6c-2.206 0-4-1.794-4-4V6c0-2.206-1.794-4-4-4zm0 0' fill='%230065ad' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            transition: var(--transition);
+            background-color: white;
+            color: var(--text-primary);
+            height: 40px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .form-control[disabled] {
+            background-color: var(--hover);
+            color: var(--text-tertiary);
+            cursor: not-allowed;
+        }
+        
+        .file-input-container {
+            position: relative;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            transition: var(--transition);
+            background-color: var(--primary-extra-light);
+        }
+        
+        .file-input-container:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+        
+        .file-input-container.has-file {
+            border-color: var(--success);
+            background-color: var(--success-light);
+        }
+        
+        .file-input-container.is-dragover {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .file-input-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            gap: 12px;
+        }
+        
+        .file-input-icon {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 4px;
+            transition: var(--transition);
+        }
+        
+        .file-input-container.has-file .file-input-icon {
+            color: var(--success);
+        }
+        
+        .file-input-text {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .file-input-hint {
+            font-size: 13px;
+            color: var(--text-secondary);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        .file-info {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: center;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .file-info strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .file-info-icon {
+            font-size: 18px;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 44px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        
+        .btn:disabled {
+            background-color: var(--border);
+            color: var(--text-tertiary);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--border-dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--hover);
+            color: var(--primary-dark);
+            border-color: var(--border-dark);
+        }
+        
+        .btn-icon {
+            font-size: 16px;
+        }
+        
+        .progress-container {
+            margin-top: 16px;
+            height: 6px;
+            background-color: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: var(--radius);
+            display: none;
+            font-size: 14px;
+            animation: fadeIn 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .status.success {
+            background-color: var(--success-light);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        .status.error {
+            background-color: var(--error-light);
+            color: var(--error);
+            border-left: 4px solid var(--error);
+        }
+        
+        .status.warning {
+            background-color: var(--warning-light);
+            color: var(--warning);
+            border-left: 4px solid var(--warning);
+        }
+        
+        .status-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        
+        .status-content {
+            flex-grow: 1;
+        }
+        
+        .detection-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+            padding: 20px;
+        }
+        
+        .detection-content {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+        
+        .detection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .detection-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            padding: 5px;
+        }
+        
+        .close-modal:hover {
+            color: var(--text-primary);
+        }
+        
+        .preview-filename {
+            background: white;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 15px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .preview-filename strong {
+            color: var(--primary);
+            font-weight: 600;
+            flex-grow: 1;
+            word-break: break-all;
+        }
+        
+        .preview-icon {
+            color: var(--primary);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .flex-container {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .flex-item {
+            flex: 1;
+        }
+        
+        .confidence {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-left: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .high-confidence {
+            background-color: rgba(16, 124, 16, 0.1);
+            color: var(--success);
+        }
+        
+        .medium-confidence {
+            background-color: rgba(255, 170, 68, 0.1);
+            color: var(--warning);
+        }
+        
+        .low-confidence {
+            background-color: rgba(216, 59, 1, 0.1);
+            color: var(--error);
+        }
+        
+        .file-exists-warning {
+            display: none;
+            background-color: var(--warning-light);
+            color: var(--warning);
+            padding: 12px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            border-left: 4px solid var(--warning);
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .metadata-info {
+            background-color: var(--primary-extra-light);
+            padding: 12px;
+            border-radius: var(--radius);
+            margin: 16px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .metadata-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .metadata-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .metadata-label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .metadata-value {
+            color: var(--text-secondary);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .flex-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .file-input-container {
+                padding: 24px 16px;
+            }
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        button:focus, select:focus, [tabindex="0"]:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        #copyLinkBtn {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 6px 12px;
+    font-size: 13px;
+    margin-top: 8px;
+    width: auto;
+    display: inline-flex;
+}
+
+#copyLinkBtn:hover {
+    background-color: var(--primary);
+    color: white;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Smart Document Uploader</h1>
+                <p>Easily upload and organize your reports in SharePoint with intelligent filename detection</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="form-group">
+                <label for="reportType">Report Name</label>
+                <select id="reportType" class="form-control">
+                    <option value="">Loading reports...</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="libraryDropdown">Document Library</label>
+                <select id="libraryDropdown" class="form-control" disabled>
+                    <option value="">Will be selected based on report type</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Upload Your File</label>
+                <div id="fileDropArea" class="file-input-container" tabindex="0">
+                    <label class="file-input-label">
+                        <div class="file-input-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-input-text">Drag & drop your file here</div>
+                        <div class="file-input-hint">or click to browse files (PDF, Word, Excel supported)</div>
+                        <input type="file" id="fileUpload" style="display: none;" accept=".pdf,.doc,.docx,.xls,.xlsx">
+                    </label>
+                </div>
+                <div id="fileName" class="file-info">
+                    <i class="fas fa-file-alt file-info-icon"></i>
+                    <span>No file selected</span>
+                </div>
+            </div>
+            
+            <button id="analyzeButton" class="btn" disabled>
+                <span class="btn-icon">
+                    <i class="fas fa-search"></i>
+                </span>
+                Analyze File
+            </button>
+            
+            <div id="progressContainer" class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            
+            <div id="statusMessage" class="status">
+                <i class="fas fa-info-circle status-icon"></i>
+                <div class="status-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detection Modal -->
+    <div id="detectionModal" class="detection-modal">
+        <div class="detection-content">
+            <div class="detection-header">
+                <div class="detection-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Filename Analysis Results</span>
+                </div>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div id="fileExistsWarning" class="file-exists-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>A file with this name already exists in the document library.</span>
+            </div>
+            
+            <div class="preview-filename">
+                <i class="fas fa-file-signature preview-icon"></i>
+                <span>New filename will be:</span>
+                <strong><span id="filenamePreview"></span></strong>
+            </div>
+            
+            <div id="metadataPreview" class="metadata-info" style="display: none;">
+                <div class="metadata-item">
+                    <span class="metadata-label">PDCA:</span>
+                    <span class="metadata-value" id="pdcaPreview"></span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">File Type:</span>
+                    <span class="metadata-value" id="fileTypePreview"></span>
+                </div>
+            </div>
+            
+            <div class="flex-container">
+                <div class="flex-item">
+                    <div class="form-group">
+                        <label for="monthDropdown">Month <span id="monthConfidence" class="confidence"></span></label>
+                        <select id="monthDropdown" class="form-control">
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="flex-item">
+                    <div class="form-group">
+                        <label for="yearDropdown">Year <span id="yearConfidence" class="confidence"></span></label>
+                        <select id="yearDropdown" class="form-control">
+                            <!-- Years will be populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-container" style="gap: 12px; margin-top: 8px;">
+                <button id="cancelButton" class="btn btn-secondary">
+                    <span class="btn-icon">
+                        <i class="fas fa-times"></i>
+                    </span>
+                    Cancel
+                </button>
+                <button id="uploadButton" class="btn">
+                    <span class="btn-icon">
+                        <i class="fas fa-upload"></i>
+                    </span>
+                    Upload with This Name
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            loadReportTypes();
+            populateYearDropdown();
+            
+            $("#fileUpload").on('change', handleFileSelect);
+            $("#reportType").change(handleReportTypeChange);
+            $("#analyzeButton").click(analyzeFile);
+            $("#uploadButton").click(uploadFileToSharePoint);
+            $("#cancelButton").click(closeDetectionModal);
+            $(".close-modal").click(closeDetectionModal);
+            $("#monthDropdown, #yearDropdown").change(updateFilenamePreview);
+            
+            setupDragAndDrop();
+            
+            setTimeout(() => {
+                $("#reportType").focus();
+            }, 100);
+        });
+
+        function getCurrentSubsite() {
+            const currentUrl = _spPageContextInfo.webAbsoluteUrl;
+            const urlParts = currentUrl.split('/');
+            
+            const sitesIndex = urlParts.indexOf('sites');
+            if (sitesIndex === -1) return null;
+            
+            const siteParts = urlParts.slice(sitesIndex + 1);
+            
+            if (siteParts.length > 1) {
+                return siteParts[1];
+            }
+            
+            return null;
+        }
+
+        function populateYearDropdown() {
+            const $yearDropdown = $('#yearDropdown');
+            const currentYear = new Date().getFullYear();
+            const defaultYear = 2025; 
+            
+            $yearDropdown.empty();
+            const years = new Set([defaultYear, currentYear-1, currentYear, currentYear+1, currentYear+2]);
+            
+            Array.from(years).sort().forEach(year => {
+                $yearDropdown.append($('<option>').val(year).text(year));
+            });
+            
+            $yearDropdown.val(defaultYear);
+        }
+
+        function showDetectionModal() {
+            $("#detectionModal").css('display', 'flex');
+            $("#monthDropdown").focus();
+        }
+
+        function closeDetectionModal() {
+            $("#detectionModal").fadeOut(200);
+            $("#fileExistsWarning").hide();
+        }
+
+        function fuzzyMatch(text, options) {
+            let bestMatch = { value: options[0], score: 0 };
+            const textLower = text.toLowerCase();
+            
+            const monthAbbreviations = {
+                'jan': 'January', 'january': 'January',
+                'feb': 'February', 'february': 'February',
+                'mar': 'March', 'march': 'March',
+                'apr': 'April', 'april': 'April',
+                'may': 'May',
+                'jun': 'June', 'june': 'June',
+                'jul': 'July', 'july': 'July',
+                'aug': 'August', 'august': 'August',
+                'sep': 'September', 'september': 'September',
+                'oct': 'October', 'october': 'October',
+                'nov': 'November', 'november': 'November',
+                'dec': 'December', 'deccember': 'December'
+            };
+
+            options.forEach(option => {
+                const optionLower = option.toLowerCase();
+                
+                if (textLower === optionLower) {
+                    bestMatch = { value: option, score: 100 };
+                    return;
+                }
+                
+                if (textLower.includes(optionLower)) {
+                    bestMatch = { value: option, score: 90 };
+                    return;
+                }
+            });
+
+            if (bestMatch.score >= 90) {
+                return bestMatch;
+            }
+
+            for (const [abbr, month] of Object.entries(monthAbbreviations)) {
+                if (textLower.includes(abbr)) {
+                    const score = abbr.length >= 3 ? 80 : 70;
+                    if (score > bestMatch.score) {
+                        bestMatch = { value: month, score: score };
+                    }
+                }
+            }
+
+            options.forEach(option => {
+                const optionLower = option.toLowerCase();
+                const regex = new RegExp(optionLower.slice(0, 3), 'i');
+                if (regex.test(textLower)) {
+                    const score = Math.min(80, optionLower.length * 15);
+                    if (score > bestMatch.score) {
+                        bestMatch = { value: option, score: score };
+                    }
+                }
+            });
+
+            options.forEach(option => {
+                const optionLower = option.toLowerCase();
+                let score = 0;
+                
+                let matches = 0;
+                for (let i = 0; i < optionLower.length; i++) {
+                    if (textLower.includes(optionLower[i])) {
+                        matches++;
+                    }
+                }
+                score = (matches / optionLower.length) * 70;
+                
+                if (textLower[0] === optionLower[0]) {
+                    score += 15;
+                }
+                
+                if (textLower[textLower.length-1] === optionLower[optionLower.length-1]) {
+                    score += 5;
+                }
+                
+                if (score > bestMatch.score) {
+                    bestMatch = { value: option, score: Math.min(100, score) };
+                }
+            });
+            
+            return bestMatch;
+        }
+
+        function analyzeFile() {
+            const fileInput = $("#fileUpload")[0];
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showStatus('<i class="fas fa-exclamation-triangle"></i> Please select a file first', "error");
+                return;
+            }
+            
+            const fileName = file.name;
+            
+            $("#analyzeButton").prop("disabled", true).html(`
+                <span class="btn-icon">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                </span>
+                Analyzing...
+            `);
+            
+            const allMonths = getDropdownValues('monthDropdown');
+            const allYears = getDropdownValues('yearDropdown').map(String);
+            
+            setTimeout(() => {
+                const cleanName = fileName.split('.')[0];
+                const parts = cleanName.split(/[_\-. ]+/);
+                
+                let bestMonth = { value: allMonths[0], score: 0 };
+                let bestYear = { value: allYears[0], score: 0 };
+                
+                parts.forEach(part => {
+                    const monthMatch = fuzzyMatch(part, allMonths);
+                    if (monthMatch.score > bestMonth.score) {
+                        bestMonth = monthMatch;
+                    }
+                    
+                    if (part.length === 4 && /^\d{4}$/.test(part)) {
+                        const yearMatch = fuzzyMatch(part, allYears);
+                        if (yearMatch.score > bestYear.score) {
+                            bestYear = yearMatch;
+                        }
+                    }
+                    
+                    if (part.length === 2 && /^\d{2}$/.test(part)) {
+                        const fullYear = '20' + part;
+                        const yearMatch = fuzzyMatch(fullYear, allYears);
+                        if (yearMatch.score > bestYear.score) {
+                            bestYear = yearMatch;
+                        }
+                    }
+                });
+                
+                if (bestYear.score < 50) {
+                    bestYear = { value: "2025", score: 0 };
+                    showStatus('<i class="fas fa-info-circle"></i> No year detected in filename, using default year (2025)', "warning");
+                }
+                
+                if (bestMonth.score < 70) {
+                    const fullMatch = fuzzyMatch(cleanName, allMonths);
+                    if (fullMatch.score > bestMonth.score) {
+                        bestMonth = fullMatch;
+                    }
+                }
+                
+                $("#monthDropdown").val(bestMonth.value);
+                updateConfidenceIndicator("monthConfidence", bestMonth.score);
+                
+                $("#yearDropdown").val(bestYear.value);
+                updateConfidenceIndicator("yearConfidence", bestYear.score);
+                
+                updateFilenamePreview();
+                updateMetadataPreview();
+                showDetectionModal();
+                
+                $("#analyzeButton").prop("disabled", false).html(`
+                    <span class="btn-icon">
+                        <i class="fas fa-search"></i>
+                    </span>
+                    Analyze File
+                `);
+            }, 500);
+        }
+
+        function getDropdownValues(dropdownId) {
+            return Array.from(document.getElementById(dropdownId).options)
+                       .map(opt => opt.value);
+        }
+
+        function updateConfidenceIndicator(elementId, score) {
+            const $element = $("#" + elementId);
+            $element.empty().removeClass("high-confidence medium-confidence low-confidence");
+            
+            if (score > 70) {
+                $element.append('<i class="fas fa-check-circle"></i> High confidence').addClass("high-confidence");
+            } else if (score > 40) {
+                $element.append('<i class="fas fa-check"></i> Medium confidence').addClass("medium-confidence");
+            } else if (score > 0) {
+                $element.append('<i class="fas fa-question-circle"></i> Low confidence').addClass("low-confidence");
+            }
+        }
+
+        function updateFilenamePreview() {
+            const reportId = $("#reportType").val();
+            const month = $("#monthDropdown").val();
+            const year = $("#yearDropdown").val();
+            const fileInput = $("#fileUpload")[0];
+            const fileExt = fileInput.files[0] ? fileInput.files[0].name.split('.').pop() : "ext";
+            const newFilename = `${reportId}_${month}_${year}.${fileExt}`;
+            $("#filenamePreview").text(newFilename);
+        }
+
+        function updateMetadataPreview() {
+            const selectedReportId = $("#reportType").val();
+            
+            if (selectedReportId && window.reportMetadataMap && window.reportMetadataMap[selectedReportId]) {
+                const metadata = window.reportMetadataMap[selectedReportId];
+                
+                if (metadata.PDCATEST) {
+                    $("#pdcaPreview").text(metadata.PDCATEST);
+                    $("#fileTypePreview").text(metadata.FileType || "Not specified");
+                    $("#metadataPreview").show();
+                } else {
+                    $("#metadataPreview").hide();
+                }
+            } else {
+                $("#metadataPreview").hide();
+            }
+        }
+
+        function checkFileExists(libraryName, fileName) {
+            return new Promise((resolve) => {
+                const siteUrl = _spPageContextInfo.webAbsoluteUrl;
+                const url = `${siteUrl}/_api/web/lists/getbytitle('${encodeURIComponent(libraryName)}')/items?` +
+                           `$select=FileLeafRef&$filter=FileLeafRef eq '${encodeURIComponent(fileName)}'&$top=1`;
+                
+                $.ajax({
+                    url: url,
+                    type: "GET",
+                    headers: { 
+                        "Accept": "application/json;odata=verbose",
+                        "Content-Type": "application/json;odata=verbose"
+                    },
+                    success: function(data) {
+                        resolve(data.d.results.length > 0);
+                    },
+                    error: function() {
+                        resolve(false);
+                    }
+                });
+            });
+        }
+
+        function uploadFileToSharePoint() {
+            const libraryName = $("#libraryDropdown").val();
+            const fileInput = $("#fileUpload")[0];
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showStatus('<i class="fas fa-exclamation-triangle"></i> Please select a file first', "error");
+                return;
+            }
+            
+            const reportId = $("#reportType").val();
+            const month = $("#monthDropdown").val();
+            const year = $("#yearDropdown").val();
+            const fileExt = file.name.split('.').pop();
+            
+            const newFileName = `${reportId}_${month}_${year}.${fileExt}`;
+            
+            $("#uploadButton").prop("disabled", true).html(`
+                <span class="btn-icon">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                </span>
+                Checking...
+            `);
+            
+            checkFileExists(libraryName, newFileName).then(fileExists => {
+                if (fileExists) {
+                    $("#fileExistsWarning").show();
+                    showStatus('<i class="fas fa-exclamation-triangle"></i> File already exists in the document library: ' + newFileName, "warning");
+                    $("#uploadButton").prop("disabled", false).html(`
+                        <span class="btn-icon">
+                            <i class="fas fa-upload"></i>
+                        </span>
+                        Upload with This Name
+                    `);
+                    return;
+                }
+                
+                $("#fileExistsWarning").hide();
+                
+                $("#progressContainer").show();
+                
+                showStatus('<i class="fas fa-circle-notch fa-spin"></i> Uploading file to SharePoint...', "");
+                
+                // Get metadata for the selected report
+                const metadata = window.reportMetadataMap && window.reportMetadataMap[reportId] ? window.reportMetadataMap[reportId] : {};
+                
+                uploadFileWithMetadata(file, libraryName, newFileName, metadata)
+                    .then(function() {
+                        const fileUrl = `${_spPageContextInfo.webAbsoluteUrl}/${libraryName}/${encodeURIComponent(newFileName)}`;
+                        let successMessage = `<i class="fas fa-check-circle"></i> File successfully uploaded as: ${newFileName}`;
+                        
+                        if (metadata.PDCATEST) {
+                            successMessage += `<br><small>Metadata set: PDCA = ${metadata.PDCATEST}, File Type = ${metadata.FileType || 'Not specified'}</small>`;
+                        }
+                        
+                        successMessage += `
+                            <div style="margin-top: 10px;">
+                                <button id="copyLinkBtn" class="btn" style="padding: 6px 12px; font-size: 13px;">
+                                    <i class="fas fa-copy"></i> Copy Link
+                                </button>
+                            </div>
+                        `;
+                        
+                        showStatus(successMessage, "success");
+
+                        setTimeout(() => {
+                            $("#copyLinkBtn").click(function() {
+                                copyToClipboard(fileUrl);
+                                $(this).html('<i class="fas fa-check"></i> Copied!');
+                                setTimeout(() => {
+                                    $(this).html('<i class="fas fa-copy"></i> Copy Link');
+                                }, 2000);
+                            });
+                        }, 100);
+                        resetForm();
+                    })
+                    .catch(function(error) {
+                        console.error("Upload failed:", error);
+                        const errorMsg = error.responseJSON?.error?.message?.value || "Error uploading file";
+                        showStatus('<i class="fas fa-exclamation-triangle"></i> ' + errorMsg, "error");
+                        $("#uploadButton").prop("disabled", false).html(`
+                            <span class="btn-icon">
+                                <i class="fas fa-upload"></i>
+                            </span>
+                            Upload with This Name
+                        `);
+                    })
+                    .finally(function() {
+                        $("#progressContainer").hide();
+                    });
+            });
+        }
+
+        function uploadFileWithMetadata(file, libraryName, fileName, metadata) {
+            return new Promise((resolve, reject) => {
+                const siteUrl = _spPageContextInfo.webAbsoluteUrl;
+                
+                // First, upload the file
+                const uploadUrl = `${siteUrl}/_api/web/lists/getbytitle('${encodeURIComponent(libraryName)}')/RootFolder/Files/add(url='${encodeURIComponent(fileName)}',overwrite=true)`;
+                
+                $.ajax({
+                    url: `${siteUrl}/_api/contextinfo`,
+                    method: "POST",
+                    headers: { 
+                        "Accept": "application/json;odata=verbose",
+                        "Content-Type": "application/json;odata=verbose"
+                    }
+                }).then(function(data) {
+                    const digest = data.d.GetContextWebInformation.FormDigestValue;
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        const xhr = new XMLHttpRequest();
+                        
+                        xhr.upload.addEventListener('progress', function(e) {
+                            if (e.lengthComputable) {
+                                const percentComplete = Math.round((e.loaded / e.total) * 100);
+                                $("#progressBar").css('width', percentComplete + '%');
+                            }
+                        });
+                        
+                        xhr.onload = function() {
+                            if (xhr.status >= 200 && xhr.status < 300) {
+                                // File uploaded successfully, now update metadata
+                                const fileItemUrl = xhr.response.d.ListItemAllFields.__deferred.uri;
+                                updateFileMetadata(fileItemUrl, digest, metadata)
+                                    .then(resolve)
+                                    .catch(reject);
+                            } else {
+                                reject(xhr);
+                            }
+                        };
+                        
+                        xhr.onerror = function() {
+                            reject(xhr);
+                        };
+                        
+                        xhr.open('POST', uploadUrl, true);
+                        xhr.setRequestHeader('Accept', 'application/json;odata=verbose');
+                        xhr.setRequestHeader('X-RequestDigest', digest);
+                        xhr.setRequestHeader('Content-Length', file.size);
+                        xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+                        xhr.send(e.target.result);
+                    };
+                    reader.readAsArrayBuffer(file);
+                }).catch(reject);
+            });
+        }
+
+        function updateFileMetadata(fileItemUrl, digest, metadata) {
+            return new Promise((resolve, reject) => {
+                // If no metadata to update, resolve immediately
+                if (!metadata.PDCATEST && !metadata.FileType) {
+                    resolve({ message: "No metadata to update" });
+                    return;
+                }
+                
+                const updateData = {
+                    '__metadata': { 'type': 'SP.ListItem' }
+                };
+                
+                // Add PDCA metadata if available
+                if (metadata.PDCATEST) {
+                    // For managed metadata, we need to send the term GUID
+                    // This is a simplified approach - you might need to adjust based on your term store structure
+                    updateData.PDCA = metadata.PDCATEST;
+                }
+                
+                // Add FileType metadata if available
+                if (metadata.FileType) {
+                    updateData.FileType = metadata.FileType;
+                }
+                
+                $.ajax({
+                    url: fileItemUrl,
+                    type: "POST",
+                    data: JSON.stringify(updateData),
+                    headers: {
+                        "Accept": "application/json;odata=verbose",
+                        "Content-Type": "application/json;odata=verbose",
+                        "X-RequestDigest": digest,
+                        "X-HTTP-Method": "MERGE",
+                        "If-Match": "*"
+                    },
+                    success: function(data) {
+                        resolve(data);
+                    },
+                    error: function(error) {
+                        console.warn("Metadata update failed, but file was uploaded:", error);
+                        // Still resolve because the file was uploaded successfully
+                        resolve({ message: "File uploaded but metadata update failed", error: error });
+                    }
+                });
+            });
+        }
+
+        function setupDragAndDrop() {
+            const fileDropArea = document.getElementById('fileDropArea');
+            const fileInput = document.getElementById('fileUpload');
+            const fileInputLabel = document.querySelector('.file-input-label');
+            
+            fileInputLabel.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileDropArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileDropArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileDropArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                fileDropArea.classList.add('is-dragover');
+            }
+            
+            function unhighlight() {
+                fileDropArea.classList.remove('is-dragover');
+            }
+            
+            fileDropArea.addEventListener('drop', function(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length) {
+                    fileInput.files = files;
+                    $(fileInput).trigger('change');
+                }
+            }, false);
+            
+            fileDropArea.addEventListener('click', function(e) {
+                if (e.target === fileDropArea || !e.target.closest('.file-input-label')) {
+                    fileInput.click();
+                }
+            });
+        }
+
+        function handleFileSelect() {
+            const fileInput = document.getElementById('fileUpload');
+            const file = fileInput.files[0];
+            
+            if (!file) return;
+            
+            const validTypes = ['application/pdf', 
+                               'application/msword', 
+                               'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                               'application/vnd.ms-excel',
+                               'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+            
+            if (!validTypes.includes(file.type)) {
+                showStatus('<i class="fas fa-exclamation-triangle"></i> Invalid file type. Please upload a PDF, Word, or Excel document.', "error");
+                fileInput.value = '';
+                $("#fileName").html('<i class="fas fa-file-alt file-info-icon"></i> No file selected');
+                $("#fileDropArea").removeClass("has-file");
+                return;
+            }
+            
+            if (file.size > 10 * 1024 * 1024) {
+                showStatus('<i class="fas fa-exclamation-triangle"></i> File is too large. Maximum size is 10MB.', "error");
+                fileInput.value = '';
+                $("#fileName").html('<i class="fas fa-file-alt file-info-icon"></i> No file selected');
+                $("#fileDropArea").removeClass("has-file");
+                return;
+            }
+            
+            const fileName = file.name;
+            $("#fileName").html(`<i class="fas fa-file-alt file-info-icon"></i> <strong>${fileName}</strong>`);
+            
+            const fileDropArea = $("#fileDropArea");
+            fileDropArea.addClass("has-file");
+            
+            validateForm();
+        }
+
+        function validateForm() {
+            const reportSelected = $("#reportType").val() && $("#reportType").val() !== "";
+            const librarySelected = $("#libraryDropdown").val() && $("#libraryDropdown").val() !== "";
+            const fileSelected = $("#fileUpload").val() !== "";
+            
+            $("#analyzeButton").prop("disabled", !(reportSelected && librarySelected && fileSelected));
+        }
+
+        function loadReportTypes() {
+            const currentSubsite = getCurrentSubsite();
+            
+            if (!currentSubsite) {
+                showStatus("Could not determine current subsite", "error");
+                $("#reportType").empty().append($("<option>").val("").text("Error - cannot determine subsite"));
+                return;
+            }
+            
+            const fixedSiteUrl = "https://contoso.sharepoint.com/sites/ContosoGroup/CorporateContentCommunication";
+            
+            showStatus('<i class="fas fa-circle-notch fa-spin"></i> Loading report types...', "");
+            
+            $.ajax({
+                url: fixedSiteUrl + "/_api/web/lists/getbytitle('Report Calendar Reference')/items?" + 
+                     "$select=ID,ReportID,ReportName,DocumentLibrary,Site,PDCATEST,FileType&$filter=Site eq '" + encodeURIComponent(currentSubsite) + "'",
+                type: "GET",
+                headers: { 
+                    "Accept": "application/json;odata=verbose",
+                    "Content-Type": "application/json;odata=verbose"
+                },
+                success: function(data) {
+                    $("#reportType").empty();
+                    if (data.d?.results?.length > 0) {
+                        $("#reportType").append($("<option>").val("").text("-- Select a report --"));
+                        
+                        window.reportLibraryMap = {};
+                        window.reportMetadataMap = {};
+                        
+                        $.each(data.d.results, function(index, item) {
+                            // Use ReportID as both the value AND for display
+                            const reportIdValue = item.ReportID || item.ReportName;
+                            $("#reportType").append($("<option>").val(reportIdValue).text(reportIdValue));
+                            
+                            // Map the ReportID to the DocumentLibrary
+                            window.reportLibraryMap[reportIdValue] = item.DocumentLibrary;
+                            
+                            // Store metadata for this report
+                            window.reportMetadataMap[reportIdValue] = {
+                                PDCATEST: item.PDCATEST,
+                                FileType: item.FileType
+                            };
+                        });
+                        
+                        console.log("Report Library Mapping:", window.reportLibraryMap);
+                        console.log("Report Metadata Mapping:", window.reportMetadataMap);
+                        showStatus("", ""); 
+                    } else {
+                        $("#reportType").append($("<option>").val("").text("No reports found for this subsite"));
+                        showStatus("No reports found for subsite: " + currentSubsite, "warning");
+                    }
+                    validateForm();
+                },
+                error: function(error) {
+                    console.error("Error loading reports:", error);
+                    showStatus('<i class="fas fa-exclamation-triangle"></i> Error loading report types from reference list', "error");
+                    $("#reportType").empty().append($("<option>").val("").text("Error loading reports"));
+                }
+            });
+        }
+
+        function handleReportTypeChange() {
+            const selectedReportId = $(this).val();
+            console.log("Selected Report ID:", selectedReportId);
+            console.log("Library Map:", window.reportLibraryMap);
+            
+            if (selectedReportId && window.reportLibraryMap && window.reportLibraryMap[selectedReportId]) {
+                const libraryName = window.reportLibraryMap[selectedReportId];
+                console.log("Found library:", libraryName);
+                
+                $("#libraryDropdown").empty().prop("disabled", true);
+                
+                showStatus('<i class="fas fa-circle-notch fa-spin"></i> Verifying document library...', "");
+                
+                verifyLibraryExists(libraryName).then(libraryExists => {
+                    if (libraryExists) {
+                        $("#libraryDropdown").empty()
+                            .append($("<option>").val(libraryExists).text(libraryExists))
+                            .val(libraryExists)
+                            .prop("disabled", true);
+                        showStatus("", ""); 
+                        validateForm();
+                    } else {
+                        showStatus(`<i class="fas fa-exclamation-triangle"></i> The document library "${libraryName}" doesn't exist in the current site`, "error");
+                        $("#libraryDropdown").empty()
+                            .append($("<option>").val("").text("Library not found: " + libraryName))
+                            .prop("disabled", true);
+                    }
+                });
+            } else {
+                console.log("No library mapping found for:", selectedReportId);
+                $("#libraryDropdown").empty()
+                    .append($("<option>").val("").text("Select a report first"))
+                    .prop("disabled", true);
+            }
+            
+            validateForm();
+        }
+
+        function verifyLibraryExists(libraryName) {
+            return new Promise((resolve) => {
+                $.ajax({
+                    url: _spPageContextInfo.webAbsoluteUrl + "/_api/web/lists/getbytitle('" + encodeURIComponent(libraryName) + "')",
+                    type: "GET",
+                    headers: { 
+                        "Accept": "application/json;odata=verbose",
+                        "Content-Type": "application/json;odata=verbose"
+                    },
+                    success: function(data) {
+                        resolve(data.d.Title);
+                    },
+                    error: function() {
+                        resolve(false);
+                    }
+                });
+            });
+        }
+
+        function resetForm() {
+            $("#fileUpload").val("");
+            $("#fileName").html('<i class="fas fa-file-alt file-info-icon"></i> No file selected');
+            $("#fileDropArea").removeClass("has-file");
+            closeDetectionModal();
+            $("#uploadButton").prop("disabled", false).html(`
+                <span class="btn-icon">
+                    <i class="fas fa-upload"></i>
+                </span>
+                Upload with This Name
+            `);
+            validateForm();
+        }
+
+        function showStatus(message, type) {
+            const $status = $("#statusMessage");
+            const $statusContent = $status.find('.status-content');
+            
+            $statusContent.html(message);
+            $status.removeClass("success error warning").show();
+            
+            if (type === "success") {
+                $status.addClass("success");
+                $status.find('.status-icon').attr('class', 'status-icon fas fa-check-circle');
+            } 
+            else if (type === "error") {
+                $status.addClass("error");
+                $status.find('.status-icon').attr('class', 'status-icon fas fa-exclamation-triangle');
+            }
+            else if (type === "warning") {
+                $status.addClass("warning");
+                $status.find('.status-icon').attr('class', 'status-icon fas fa-exclamation-circle');
+            }
+            else {
+                $status.find('.status-icon').attr('class', 'status-icon fas fa-info-circle');
+            }
+            
+            if (type === "success") {
+                setTimeout(() => {
+                    $status.fadeOut(300);
+                }, 5000);
+            }
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>

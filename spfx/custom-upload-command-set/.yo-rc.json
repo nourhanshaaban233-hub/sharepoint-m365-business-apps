@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "16.20.2",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.12.0"
+    },
+    "version": "1.19.0",
+    "libraryName": "objectivesmodule",
+    "libraryId": "d5bb092b-da0d-43a1-83e9-1885f6df6551",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "objectivesmodule",
+    "solutionShortDescription": "objectivesmodule description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ListViewCommandSet"
+  }
+}

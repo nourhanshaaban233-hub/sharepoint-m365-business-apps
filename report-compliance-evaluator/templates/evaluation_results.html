@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Evaluation Results</title>
+</head>
+<body>
+    <h2>Evaluation Results for {{ month_str }} {{ year }}</h2>
+
+    <!-- Group Level Section -->
+    <h3>Group Level Retrieval</h3>
+    {% if not group_files_df.empty %}
+        <table>
+            <thead>
+                <tr>
+                    {% for col in group_files_df.columns %}
+                        {% if col != 'File Link' %}
+                            <th>{{ col }}</th>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for index, row in group_files_df.iterrows() %}
+                    <tr>
+                        {% for col in group_files_df.columns %}
+                            {% if col != 'File Link' %}
+                                <td>
+                                    {% if row[col] == 'Not Found' %}
+                                        <span style="color: red;">{{ row[col] }}</span>
+                                    {% elif col == 'Access Link' and row[col] %}
+                                        <a href="{{ row[col] }}" target="_blank">View File</a>
+                                    {% else %}
+                                        {{ row[col] }}
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No data available for this month at the Group level.</p>
+    {% endif %}
+
+    <!-- Group Level Evaluation Results -->
+    <h3>Group Level Evaluation Results</h3>
+    {% if not group_scores_df.empty %}
+        <table>
+            <thead>
+                <tr>
+                    {% for col in group_scores_df.columns %}
+                        <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for index, row in group_scores_df.iterrows() %}
+                    <tr>
+                        {% for col in group_scores_df.columns %}
+                            <td>{{ row[col] }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No evaluation results available for this month at the Group level.</p>
+    {% endif %}
+
+    <!-- Sheets with High Similarity -->
+    {% if high_similarity_sheet_names %}
+        <div class="high-similarity">
+            <h3>Sheets with High Similarity</h3>
+            <ul>
+                {% for sheet_name in high_similarity_sheet_names %}
+                    <li>{{ sheet_name }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <!-- Empty Sheets Section -->
+    {% if empty_sheets %}
+        <div class="empty-sheets">
+            <h3>Empty Sheets</h3>
+            <ul>
+                {% for sheet, status in empty_sheets.items() %}
+                    <li>{{ sheet }}: Empty</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <!-- Not Found Sheets Section -->
+    {% if not_found_sheets %}
+        <div class="not-found-sheets">
+            <h3>Not Found Sheets</h3>
+            <ul>
+                {% for sheet, status in not_found_sheets.items() %}
+                    <li>{{ sheet }}: {{ status }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <!-- Region Level Section -->
+    <h3>Region Level Retrieval</h3>
+    {% if not region_files_df.empty %}
+        <table>
+            <thead>
+                <tr>
+                    {% for col in region_files_df.columns %}
+                        {% if col != 'File Link' %}
+                            <th>{{ col }}</th>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for index, row in region_files_df.iterrows() %}
+                    <tr>
+                        {% for col in region_files_df.columns %}
+                            {% if col != 'File Link' %}
+                                <td>
+                                    {% if row[col] == 'Not Found' %}
+                                        <span style="color: red;">{{ row[col] }}</span>
+                                    {% elif col == 'Access Link' and row[col] %}
+                                        <a href="{{ row[col] }}" target="_blank">View File</a>
+                                    {% else %}
+                                        {{ row[col] }}
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No data available for this month at the Region level.</p>
+    {% endif %}
+
+    <!-- Region Level Evaluation Results -->
+    <h3>Region Level Evaluation Results</h3>
+    {% if not region_scores_df.empty %}
+        <table>
+            <thead>
+                <tr>
+                    {% for col in region_scores_df.columns %}
+                        <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for index, row in region_scores_df.iterrows() %}
+                    <tr>
+                        {% for col in region_scores_df.columns %}
+                            <td>{{ row[col] }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No evaluation results available for this month at the Region level.</p>
+    {% endif %}
+</body>
+</html>

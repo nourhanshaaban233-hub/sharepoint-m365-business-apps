@@ -1,0 +1,253 @@
+<!-- reports.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color:#fff3e8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #BF9169;
+            margin-bottom: 40px;
+            font-size: 36px;
+        }
+
+        h2 {
+            color: #af784b;
+            font-size: 28px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #855c39;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #9c7e63;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f3ee;
+        }
+
+        tr:hover {
+            background-color: #f3e8dd;
+        }
+
+        a {
+            color: #5a3d24;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+        form {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 400px;
+        margin: 20px auto;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    form label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    form input[type="number"],
+    form select {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    form button {
+        background-color: #BF9169;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    form button:hover {
+        background-color: #0056b3;
+    }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Reports</h1>
+
+    {% if group_reports %}
+    <div class="section">
+        <h2>Group Reports</h2>
+        <table>
+            <tr>
+                <th>Report Name</th>
+                <th>File Type</th>
+                <th>Day</th>
+                <th>Due Date Week</th>
+                <th>Frequency</th>
+                <th>Document Library</th>
+                <th>URL</th>
+                <th>Department</th>
+            </tr>
+            {% for report in group_reports %}
+            <tr>
+                <td>{{ report.report_name }}</td>
+                <td>{{ report.file_type }}</td>
+                <td>{{ report.due_date_day }}</td>
+                <td>{{ report.due_date_week }}</td>
+                <td>{{ report.frequency }}</td>
+                <td>{{ report.library_name }}</td>
+                <td><a href="{{ report.link_url }}" target="_blank">View Dep</a></td>
+                <td>{{ report.department_name }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+    {% if region_reports %}
+    <div class="section">
+        <h2>Region Reports</h2>
+        <table>
+            <tr>
+                <th>Report Name</th>
+                <th>File Type</th>
+                <th>Day</th>
+                <th>Due Date Week</th>
+                <th>Frequency</th>
+                <th>Document Library</th>
+                <th>URL</th>
+                <th>Department</th>
+                <th>Region</th>
+            </tr>
+            {% for report in region_reports %}
+            <tr>
+                <td>{{ report.report_name }}</td>
+                <td>{{ report.file_type }}</td>
+                <td>{{ report.due_date_day }}</td>
+                <td>{{ report.due_date_week }}</td>
+                <td>{{ report.frequency }}</td>
+                <td>{{ report.library_name }}</td>
+                <td><a href="{{ report.link_url }}" target="_blank">View Dep</a></td>
+                <td>{{ report.department_name }}</td>
+                <td>{{ report.region_name }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+    {% if business_unit_reports %}
+    <div class="section">
+        <h2>Business Unit Reports</h2>
+        <table>
+            <tr>
+                <th>Report Name</th>
+                <th>File Type</th>
+                <th>Day</th>
+                <th>Due Date Week</th>
+                <th>Frequency</th>
+                <th>Document Library</th>
+                <th>URL</th>
+                <th>Department</th>
+                <th>Region</th>
+                <th>Business Unit</th>
+            </tr>
+            {% for report in business_unit_reports %}
+            <tr>
+                <td>{{ report.report_name }}</td>
+                <td>{{ report.file_type }}</td>
+                <td>{{ report.due_date_day }}</td>
+                <td>{{ report.due_date_week }}</td>
+                <td>{{ report.frequency }}</td>
+                <td>{{ report.library_name }}</td>
+                <td><a href="{{ report.link_url }}" target="_blank">View Dep</a></td>
+                <td>{{ report.department_name }}</td>
+                <td>{{ report.region_name }}</td>
+                <td>{{ report.business_unit_name }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+    <form action="{{ url_for('evaluate_reports') }}" method="POST">
+        <label for="month_num">Month (1-12):</label>
+        <input type="number" id="month_num" name="month_num" min="1" max="12" required><br><br>
+    
+        <label for="year">Year:</label>
+        <input type="number" id="year" name="year" required><br><br>
+    
+        <label for="month_str">Month (Abbreviation):</label>
+        <select id="month_str" name="month_str" required>
+            <option value="Jan">Jan</option>
+            <option value="Feb">Feb</option>
+            <option value="Mar">Mar</option>
+            <option value="Apr">Apr</option>
+            <option value="May">May</option>
+            <option value="Jun">Jun</option>
+            <option value="Jul">Jul</option>
+            <option value="Aug">Aug</option>
+            <option value="Sep">Sep</option>
+            <option value="Oct">Oct</option>
+            <option value="Nov">Nov</option>
+            <option value="Dec">Dec</option>
+        </select><br><br>
+    
+        <button type="submit">Evaluate</button>
+    </form>
+    
+    <div class="footer">
+andlausia group    </div>
+</body>
+</html>
