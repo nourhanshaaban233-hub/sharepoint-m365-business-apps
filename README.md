@@ -23,15 +23,15 @@ Custom SharePoint Online applications, automation and integrations I built for a
 | [`pages/site-analytics/`](pages/site-analytics) | **Strategy Analytics**: leaders' submission compliance per month, department summaries, objective → project → KPI hierarchy, export table as image | SharePoint REST · Chart.js |
 | [`governance-calendar/`](governance-calendar) | **Governance Compliance Calendar**: renders a SharePoint list as a status-coloured calendar, with a diagnostic script for list discovery | JavaScript (SiteAssets embed) |
 | [`spfx/custom-upload-command-set/`](spfx/custom-upload-command-set) | **SPFx list command set**: adds an *Upload* button to document libraries that opens the Smart Uploader in a dialog | SharePoint Framework · TypeScript |
-| [`pages/powerbi-semantic-model-test/`](pages/powerbi-semantic-model-test) | Connection tester for a Power BI semantic model: REST `executeQueries` and embed | Power BI REST API |
 | [`powershell/`](powershell) | `Export-TermStore.ps1`: exports the managed-metadata Term Store with its full hierarchy to CSV, used to audit taxonomy against master data | PnP PowerShell |
 
 📖 **Every solution has its own README** with an architecture diagram, features and deploy steps:
-[Compliance Evaluator](report-compliance-evaluator/README.md) · [Strategic Task Manager](pages/strategic-task-manager/README.md) · [Smart Uploader](pages/smart-document-uploader/README.md) · [Strategy Analytics](pages/site-analytics/README.md) · [Governance Calendar](governance-calendar/README.md) · [SPFx Upload Button](spfx/custom-upload-command-set/README.md) · [Power BI Connection Tester](pages/powerbi-semantic-model-test/README.md) · [Term Store Export](powershell/README.md)
+[Compliance Evaluator](report-compliance-evaluator/README.md) · [Strategic Task Manager](pages/strategic-task-manager/README.md) · [Smart Uploader](pages/smart-document-uploader/README.md) · [Strategy Analytics](pages/site-analytics/README.md) · [Governance Calendar](governance-calendar/README.md) · [SPFx Upload Button](spfx/custom-upload-command-set/README.md) · [Term Store Export](powershell/README.md)
 
 ### How the solutions fit together
 
 ```mermaid
+%%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
 flowchart LR
     BTN[SPFx Upload button] --> UPL[Smart Document Uploader]
     UPL -->|standard name + metadata| LIB[(Department libraries)]
@@ -41,7 +41,20 @@ flowchart LR
     LISTS --> AN[Strategy Analytics]
     GOV[(Governance list)] --> CAL[Governance Calendar]
     EVAL & AN --> PBI[Power BI dashboards]
-    PBT[Power BI connection tester] -.validates.-> PBI
+    classDef c0 fill:#D7F2EE,stroke:#0A7D70,stroke-width:1.5px,color:#053B35
+    class BTN,AN c0
+    classDef c1 fill:#E4E1FA,stroke:#5A48C2,stroke-width:1.5px,color:#2A1F72
+    class UPL,GOV c1
+    classDef c2 fill:#FCE3DA,stroke:#E07A5F,stroke-width:1.5px,color:#6B2A17
+    class LIB,CAL c2
+    classDef c3 fill:#DCEBFB,stroke:#2C62A0,stroke-width:1.5px,color:#12345C
+    class EVAL,PBI c3
+    classDef c4 fill:#FDF1D2,stroke:#C98A0B,stroke-width:1.5px,color:#5C3E00
+    class TS c4
+    classDef c5 fill:#FBE0EC,stroke:#C2477D,stroke-width:1.5px,color:#5E1638
+    class LISTS c5
+    classDef c6 fill:#E2F4D8,stroke:#4C8A2B,stroke-width:1.5px,color:#24451A
+    class STM c6
 ```
 
 ---
@@ -51,6 +64,7 @@ flowchart LR
 Every department must upload its periodic reports to an agreed SharePoint library and folder, on time, with the agreed name and metadata. Checking this by hand across dozens of reports took days each month. This app does it in minutes and gives every report a **compliance score out of 100**.
 
 ```mermaid
+%%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
 flowchart LR
     U[Reviewer signs in] --> A[Flask app]
     A --> DB[(SQL Server<br/>report reference:<br/>name · frequency · due day ·<br/>site · library · folder)]
@@ -60,6 +74,20 @@ flowchart LR
     F --> M
     M -->|fuzzy name match<br/>+ week / month bonus| S[Score components]
     S --> R[Results page<br/>per group · per region<br/>score out of 100]
+    classDef c0 fill:#D7F2EE,stroke:#0A7D70,stroke-width:1.5px,color:#053B35
+    class U,R c0
+    classDef c1 fill:#E4E1FA,stroke:#5A48C2,stroke-width:1.5px,color:#2A1F72
+    class A c1
+    classDef c2 fill:#FCE3DA,stroke:#E07A5F,stroke-width:1.5px,color:#6B2A17
+    class DB c2
+    classDef c3 fill:#DCEBFB,stroke:#2C62A0,stroke-width:1.5px,color:#12345C
+    class SP c3
+    classDef c4 fill:#FDF1D2,stroke:#C98A0B,stroke-width:1.5px,color:#5C3E00
+    class F c4
+    classDef c5 fill:#FBE0EC,stroke:#C2477D,stroke-width:1.5px,color:#5E1638
+    class M c5
+    classDef c6 fill:#E2F4D8,stroke:#4C8A2B,stroke-width:1.5px,color:#24451A
+    class S c6
 ```
 
 ### Scoring model
@@ -92,6 +120,7 @@ python app.py
 A single-page app embedded in SharePoint that turns three lists (**Objectives**, **Tasks**, **Task Updates**) into a management cockpit.
 
 ```mermaid
+%%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
 flowchart TB
     subgraph Lists["SharePoint lists"]
         O[Objectives] --> T[Tasks] --> UP[Task updates & comments]
@@ -104,6 +133,21 @@ flowchart TB
     P --> C5[Bulk upload from Excel]
     P --> C6[Data-quality flags]
     R[Role rules<br/>admins · strategy office ·<br/>assistants per leader] --> P
+    classDef c0 fill:#D7F2EE,stroke:#0A7D70,stroke-width:1.5px,color:#053B35
+    class O,T,UP,C6 c0
+    classDef c1 fill:#E4E1FA,stroke:#5A48C2,stroke-width:1.5px,color:#2A1F72
+    class P,R c1
+    classDef c2 fill:#FCE3DA,stroke:#E07A5F,stroke-width:1.5px,color:#6B2A17
+    class C1 c2
+    classDef c3 fill:#DCEBFB,stroke:#2C62A0,stroke-width:1.5px,color:#12345C
+    class C2 c3
+    classDef c4 fill:#FDF1D2,stroke:#C98A0B,stroke-width:1.5px,color:#5C3E00
+    class C3 c4
+    classDef c5 fill:#FBE0EC,stroke:#C2477D,stroke-width:1.5px,color:#5E1638
+    class C4 c5
+    classDef c6 fill:#E2F4D8,stroke:#4C8A2B,stroke-width:1.5px,color:#24451A
+    class C5 c6
+    style Lists fill:#F4F7FB,stroke:#B8C4D6,stroke-width:1px,color:#33415C
 ```
 
 - **Role-based views:** admins edit everything. Strategy-office members see only their assigned departments. Executive assistants see the leaders they support.
