@@ -17,6 +17,7 @@ Custom SharePoint Online applications, automation and integrations I built for a
 
 | Folder | Solution | Stack |
 |---|---|---|
+| [`department-workspace-homepage/`](department-workspace-homepage) | **Department Workspace Homepage · Smart Content Hub**: one data-driven homepage template for every department, with report upload and naming, folders, recent documents, a due-report calendar, quick links and analytics. [▶ Live prototype](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html) | SharePoint · JavaScript · Dataverse |
 | [`report-compliance-evaluator/`](report-compliance-evaluator) | **Report Compliance Evaluator**: scores every department's monthly report submissions automatically (on time, right place, right name, metadata, no empty sheets, no copy-paste from last month) | Python · Flask · SharePoint REST (Office365-REST-Python-Client) · SQL Server · pandas |
 | [`pages/strategic-task-manager/`](pages/strategic-task-manager) | **Strategic Task Manager**: objectives → tasks hierarchy with live status, monthly performance trend, updates, comments, bulk upload and role-based views | SharePoint REST · JavaScript · Chart.js · html2canvas |
 | [`pages/smart-document-uploader/`](pages/smart-document-uploader) | **Smart Document Uploader**: detects which report a file is from its name (fuzzy match), proposes the standard file name and metadata, and uploads it to the right library and folder | SharePoint REST · JavaScript |
@@ -26,7 +27,7 @@ Custom SharePoint Online applications, automation and integrations I built for a
 | [`powershell/`](powershell) | `Export-TermStore.ps1`: exports the managed-metadata Term Store with its full hierarchy to CSV, used to audit taxonomy against master data | PnP PowerShell |
 
 📖 **Every solution has its own README** with an architecture diagram, features and deploy steps:
-[Compliance Evaluator](report-compliance-evaluator/README.md) · [Strategic Task Manager](pages/strategic-task-manager/README.md) · [Smart Uploader](pages/smart-document-uploader/README.md) · [Strategy Analytics](pages/site-analytics/README.md) · [Governance Calendar](governance-calendar/README.md) · [SPFx Upload Button](spfx/custom-upload-command-set/README.md) · [Term Store Export](powershell/README.md)
+[Department Workspace Homepage](department-workspace-homepage/README.md) · [Compliance Evaluator](report-compliance-evaluator/README.md) · [Strategic Task Manager](pages/strategic-task-manager/README.md) · [Smart Uploader](pages/smart-document-uploader/README.md) · [Strategy Analytics](pages/site-analytics/README.md) · [Governance Calendar](governance-calendar/README.md) · [SPFx Upload Button](spfx/custom-upload-command-set/README.md) · [Term Store Export](powershell/README.md)
 
 ### How the solutions fit together
 

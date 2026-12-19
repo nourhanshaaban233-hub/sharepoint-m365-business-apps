@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Department Workspace · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root { --sand:#A9865F; --sand2:#C9A97E; --cream:#F7F2EA; --card:#FFFFFF; --ink:#2B2622; --muted:#7D746B; --line:#ECE3D6; --teal:#1E8C82; --chip:#F2E9DC; --warn:#F7E6C6; --warnInk:#8A5A0B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cream:#1D1A17; --card:#272320; --ink:#F1ECE5; --muted:#B3A99D; --line:#3A342E; --chip:#3A322A; --warn:#4A3A1C; --warnInk:#F3D08A; } }
+:root[data-theme="dark"] { --cream:#1D1A17; --card:#272320; --ink:#F1ECE5; --muted:#B3A99D; --line:#3A342E; --chip:#3A322A; --warn:#4A3A1C; --warnInk:#F3D08A; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--cream); color:var(--ink); font:14px/1.45 Outfit, "Segoe UI", system-ui, sans-serif; }
+.suite { background:#0F6CBD; color:#fff; padding:10px 18px; display:flex; align-items:center; gap:14px; font-weight:600; }
+.sitebar { background:var(--sand); color:#fff; padding:14px 18px; display:flex; align-items:center; gap:14px; }
+.sitebar .logo { width:40px; height:40px; border-radius:8px; background:var(--teal); display:grid; place-items:center; font-weight:700; }
+.sitebar h1 { margin:0; font-size:22px; font-weight:600; }
+.sitebar .members { margin-left:auto; font-size:13px; opacity:.9; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 16px 40px; }
+.head { display:flex; align-items:center; gap:12px; padding:16px 0 10px; border-bottom:1px solid var(--line); }
+.crumb { font-size:12px; color:var(--muted); } .crumb b { color:var(--sand); font-weight:600; }
+.head h2 { margin:2px 0 0; font-size:22px; font-weight:600; }
+.round { width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--card); display:grid; place-items:center; cursor:pointer; color:var(--ink); }
+.avatar { background:var(--chip); color:var(--sand); font-weight:700; border:none; }
+.hero { margin:16px 0; border-radius:16px; overflow:hidden; height:230px; position:relative; background:linear-gradient(115deg,#ffffff 0%,#eef2f6 45%,#dfe7ef 100%); border:1px solid var(--line); }
+.hero .t { position:absolute; left:34px; top:58px; color:#123456; }
+.hero .t b { font-size:42px; font-weight:700; display:block; line-height:1; }
+.hero .t span { font-size:26px; color:#24476b; }
+.hero .s { position:absolute; left:34px; bottom:26px; font-size:13px; color:#56708a; }
+.bars { position:absolute; right:40px; bottom:0; display:flex; gap:14px; align-items:flex-end; }
+.bars i { width:54px; border-radius:8px 8px 0 0; background:linear-gradient(#2f5a82,#1d3d5c); display:grid; place-items:center; color:#fff; font-style:normal; font-size:22px; padding-bottom:10px; }
+.tag { display:inline-block; font-size:11px; letter-spacing:.12em; font-weight:600; background:var(--chip); color:var(--sand); padding:6px 12px; border-radius:8px; margin:6px 0 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
+.card h3 { margin:0; font-size:16px; font-weight:600; display:flex; align-items:center; gap:10px; }
+.card .sub { color:var(--muted); font-size:12px; }
+.ico { width:34px; height:34px; border-radius:10px; background:var(--chip); color:var(--sand); display:grid; place-items:center; font-size:16px; flex:none; }
+.rowhead { display:flex; align-items:center; gap:10px; margin-bottom:12px; } .rowhead .right { margin-left:auto; color:var(--sand); font-weight:600; font-size:13px; cursor:pointer; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.btn { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:10px; cursor:pointer; font:inherit; font-size:13px; }
+.btn.primary { background:var(--sand); border-color:var(--sand); color:#fff; font-weight:600; }
+.tabs { display:flex; gap:22px; overflow-x:auto; border-bottom:1px solid var(--line); margin:4px 0 16px; }
+.tab { padding:10px 0; cursor:pointer; color:var(--ink); white-space:nowrap; border-bottom:2px solid transparent; }
+.tab.on { border-bottom-color:var(--sand); font-weight:600; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.folder { border:1px solid var(--line); border-radius:12px; padding:14px; }
+.folder b { display:block; margin:8px 0 2px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.folder a { color:var(--sand); font-weight:600; font-size:13px; text-decoration:none; display:inline-block; margin-top:8px; cursor:pointer; }
+.doc { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+.doc:first-of-type { border-top:none; }
+.ft { font-size:11px; font-weight:700; padding:6px 8px; border-radius:6px; background:#E3ECF8; color:#2C5A94; width:52px; text-align:center; flex:none; }
+.ft.xlsx { background:#E2F2E6; color:#2E7A44; } .ft.pdf { background:#FBE4E1; color:#A33A2B; } .ft.pptx { background:#FBEBDD; color:#A5571B; }
+.doc .n { font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.doc .m { color:var(--muted); font-size:12px; } .doc .when { margin-left:auto; color:var(--muted); font-size:12px; white-space:nowrap; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+.chip { padding:5px 12px; border-radius:999px; border:1px solid var(--line); cursor:pointer; font-size:12px; background:var(--card); color:var(--ink); }
+.chip.on { background:var(--sand); color:#fff; border-color:var(--sand); }
+.due { display:flex; align-items:center; gap:14px; padding:12px 0; border-top:1px solid var(--line); }
+.date { text-align:center; width:40px; flex:none; } .date b { font-size:20px; display:block; line-height:1; } .date span { font-size:10px; color:var(--muted); }
+.pill { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; background:var(--warn); color:var(--warnInk); margin-top:3px; }
+.pill.ok { background:#E2F2E6; color:#2E7A44; }
+.links { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+.lnk { border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; gap:10px; align-items:center; }
+.cols { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; } .kpi b { font-size:26px; display:block; }
+table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); font-size:13px; } th { color:var(--muted); font-weight:600; }
+.modal { position:fixed; inset:0; background:rgba(30,20,10,.45); display:none; align-items:center; justify-content:center; z-index:9; padding:16px; }
+.modal.open { display:flex; }
+.box { background:var(--card); border-radius:16px; width:min(640px,100%); padding:22px; max-height:92vh; overflow:auto; }
+.drop { border:2px dashed var(--sand2); border-radius:14px; padding:26px; text-align:center; color:var(--muted); margin:12px 0; }
+.field { display:flex; flex-direction:column; gap:4px; margin:8px 0; } .field label { font-size:12px; color:var(--muted); }
+.field input, .field select { padding:9px 10px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--card); color:var(--ink); }
+.conf { font-size:11px; padding:2px 8px; border-radius:6px; margin-left:6px; }
+.hi { background:#E2F2E6; color:#2E7A44; } .md { background:var(--warn); color:var(--warnInk); }
+.note { font-size:12px; color:var(--muted); text-align:center; margin-top:20px; }
+.demo { position:fixed; right:14px; bottom:14px; background:#FDF1D2; color:#5C3E00; font-size:12px; padding:6px 12px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+@media (max-width:820px){ .grid3{grid-template-columns:1fr 1fr;} .cols{grid-template-columns:1fr;} .kpis{grid-template-columns:1fr 1fr;} .hero{height:180px;} .hero .t b{font-size:30px;} .hero .t span{font-size:19px;} .bars{display:none;} .sitebar .members{display:none;} }
+</style>
+</head>
+<body>
+<div class="suite">⋮⋮⋮ &nbsp;SharePoint</div>
+<div class="sitebar"><div class="logo">T</div><h1>Transformation</h1><span class="members">☆ Add to favourites &nbsp;·&nbsp; 👤 2,000+ members</span></div>
+<div class="wrap">
+  <div class="head"><div><div class="crumb">SharePoint › <b>Transformation</b></div><h2>Transformation Workspace</h2></div>
+    <div style="margin-left:auto;display:flex;gap:10px"><div class="round" title="Search">🔍</div><div class="round avatar">NA</div></div></div>
+
+  <div class="hero" aria-label="Department banner"><div class="t"><b>Transformation</b><span>Department Workspace</span></div>
+    <div class="s">Banner loaded per department from the site-information table</div>
+    <div class="bars"><i style="height:70px">💡</i><i style="height:105px">👥</i><i style="height:140px">⚙️</i><i style="height:175px">📈</i></div></div>
+
+  <span class="tag">DEPARTMENT · TRANSFORMATION</span>
+
+  <div class="card">
+    <div class="rowhead"><div class="ico">📄</div><div><h3>Smart Content Hub</h3><div class="sub">Upload, create and organise team reports</div></div><span class="right" onclick="toast('Opens the step-by-step guide')">How to use</span></div>
+    <div class="actions">
+      <button class="btn primary" onclick="openUpload()">⬆ Upload report</button>
+      <button class="btn" onclick="toast('Folder request sent for approval (demo)')">📁 Request a folder</button>
+      <button class="btn" onclick="toast('Wizard: define a new report, frequency, due rule and folder (demo)')">➕ Set up a report</button>
+      <button class="btn" onclick="toast('Change request for an existing report (demo)')">✏️ Change a report</button>
+      <button class="btn" onclick="setTab('Approvals')">✅ Approvals <span class="pill" style="margin:0 0 0 4px">3</span></button>
+      <button class="btn" onclick="setTab('Documents')">🗂 Manage reports</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <div class="note">Interactive prototype of a production SharePoint homepage, rebuilt with made-up data. Click the tabs, filters and buttons; try “Upload report”.</div>
+</div>
+
+<div class="modal" id="up"><div class="box">
+  <h3 style="margin:0">⬆ Upload a report</h3><div class="sub">The hub recognises the report from the file name and fills in the rest.</div>
+  <div class="drop" id="drop">Type a file name below to simulate dropping a file<br><input id="fname" style="margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line)" value="finance kpi pack nov 2026 v2.xlsx" oninput="detect()"></div>
+  <div class="field"><label>Report <span id="cr" class="conf hi">high confidence</span></label><select id="rep"></select></div>
+  <div class="field"><label>Period <span id="cp" class="conf hi">detected</span></label><input id="per"></div>
+  <div class="field"><label>Standard file name</label><input id="std" readonly></div>
+  <div class="field"><label>Destination</label><input id="dest" readonly></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeUpload()">Cancel</button><button class="btn primary" onclick="doUpload()">Upload</button></div>
+</div></div>
+<div class="demo">Prototype · synthetic data only</div>
+
+<script>
+const REPORTS = [
+  { name: "KPI Performance Pack", freq: "Monthly", folder: "Reports/Performance", key: ["kpi","pack","performance"] },
+  { name: "Steering Committee Minutes", freq: "Weekly", folder: "Committees/Steering", key: ["steering","minutes"] },
+  { name: "Project Status Update", freq: "Weekly", folder: "Reports/Projects", key: ["project","status","update"] },
+  { name: "Budget Variance", freq: "Monthly", folder: "Reports/Finance", key: ["budget","variance","finance"] },
+  { name: "Risk Register Review", freq: "Quarterly", folder: "Governance/Risk", key: ["risk","register"] },
+];
+const MONTHS = { jan:"Jan", feb:"Feb", mar:"Mar", apr:"Apr", may:"May", jun:"Jun", jul:"Jul", aug:"Aug", sep:"Sep", oct:"Oct", nov:"Nov", dec:"Dec" };
+const FOLDERS = [["Access Management",1,"5 days ago"],["Strategy Documents",4,"12 Nov"],["Archive",4,"5 Nov"],["Wireframes · UX & UI",6,"6 Oct"],["Technical Design",3,"6 Oct"],["Data Taxonomy",2,"6 Oct"],["Architecture Diagrams",5,"6 Oct"],["Business Requirements",8,"6 Oct"]];
+const DOCS = [
+  ["docx","Steering Committee Minutes · W3 Dec","Committees/Steering","Today"],["xlsx","KPI Performance Pack · Nov 2026","Reports/Performance","Today"],
+  ["pptx","Quarterly Strategy Review · Q4","Strategy Documents","Yesterday"],["pdf","Data Governance Policy v2","Governance","2 days ago"],
+  ["docx","Project Status Update · W2 Dec","Reports/Projects","3 days ago"],["xlsx","Budget Variance · Nov 2026","Reports/Finance","4 days ago"],
+  ["pdf","Architecture Overview","Architecture Diagrams","1 week ago"],["docx","BRD · Customer Portal","Business Requirements","1 week ago"]];
+const DUE = [["22","DEC","Steering Committee Minutes","Weekly · Department","In 3 days"],["24","DEC","Project Status Update","Weekly · Department","In 5 days"],["31","DEC","KPI Performance Pack","Monthly · Department","In 12 days"],["05","JAN","Budget Variance","Monthly · Department","In 17 days"]];
+const LINKS = [["👥","Group & channel membership request"],["🎓","Learning portal"],["💬","Teams"],["🪪","License request forms"],["📣","Company social network"],["🧭","Teams & SharePoint guide"]];
+const TABS = ["Overview","News","Page Analytics","Dashboards & Reports","Documents","Approvals","Executive Compliance"];
+let tab = "Overview", ftype = "All", chart;
+const $ = (s) => document.querySelector(s);
+function toast(t) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#2B2622;color:#fff;padding:10px 16px;border-radius:10px;z-index:20;font-size:13px"; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function setTab(t) { tab = t; render(); window.scrollTo({ top: document.getElementById("tabs").offsetTop - 10, behavior: "smooth" }); }
+function docRows() { return DOCS.filter((d) => ftype === "All" || d[0] === ftype.toLowerCase()).map((d) => `<div class="doc"><span class="ft ${d[0]}">${d[0].toUpperCase()}</span><div style="min-width:0"><div class="n">${d[1]}</div><div class="m">${d[2]}</div></div><span class="when">${d[3]} →</span></div>`).join(""); }
+function render() {
+  $("#tabs").innerHTML = TABS.map((t) => `<div class="tab ${t === tab ? "on" : ""}" onclick="setTab('${t}')">${t}</div>`).join("");
+  if (chart) { chart.destroy(); chart = null; }
+  const v = $("#view");
+  if (tab === "Overview") v.innerHTML = `
+    <div class="card"><div class="rowhead"><div class="ico">📁</div><div><h3>Main folders</h3><div class="sub">Inside General</div></div><span class="right" onclick="setTab('Documents')">Browse all</span></div>
+      <div class="grid3">${FOLDERS.map((f) => `<div class="folder">📁<b>${f[0]}</b><div class="sub">${f[1]} items · updated ${f[2]}</div><a onclick="toast('Opens the folder in the library')">Open folder →</a></div>`).join("")}</div></div>
+    <div class="cols">
+      <div class="card"><div class="rowhead"><div class="ico">🕘</div><div><h3>Recent documents</h3><div class="sub">Continue your team's work</div></div><span class="right" onclick="setTab('Documents')">Browse all</span></div>
+        <div class="chips">${["All","Excel","Word","PDF","PowerPoint"].map((c) => `<span class="chip ${c === ftype || (c === "Excel" && ftype === "XLSX") ? "on" : ""}" onclick="ftype='${({Excel:"XLSX",Word:"DOCX",PDF:"PDF",PowerPoint:"PPTX",All:"All"})[c]}';render()">${c}</span>`).join("")}</div>
+        <div id="docs">${docRows() || '<div class="sub" style="padding:12px 0">No documents of this type</div>'}</div></div>
+      <div><div class="card"><div class="rowhead"><div class="ico">📅</div><div><h3>Upcoming reports</h3><div class="sub">Your schedule · December 2026</div></div></div>
+        ${DUE.map((d) => `<div class="due"><div class="date"><b>${d[0]}</b><span>${d[1]}</span></div><div><div style="font-weight:500">${d[2]}</div><div class="sub">${d[3]}</div><span class="pill">${d[4]}</span></div><button class="btn" style="margin-left:auto" onclick="openUpload('${d[2]}')">Submit</button></div>`).join("")}
+        <div style="margin-top:10px;color:var(--sand);font-weight:600;font-size:13px;cursor:pointer" onclick="toast('Opens the full report calendar')">Full report calendar →</div></div>
+      <div class="card"><div class="rowhead"><div class="ico">🔗</div><div><h3>Quick links</h3><div class="sub">Collaboration & employee services</div></div></div>
+        <div class="links">${LINKS.map((l) => `<div class="lnk"><span class="ico">${l[0]}</span><div><div style="font-weight:500;font-size:13px">${l[1]}</div><div class="sub">Group</div></div></div>`).join("")}</div></div></div>
+    </div>`;
+  else if (tab === "News") v.innerHTML = `<div class="grid3">${[["Strategy refresh kicks off","The annual strategy cycle starts with department workshops."],["New report calendar","Due dates now appear on every department homepage."],["Teams clean-up","Inactive channels will be archived after review."],["Data dictionary live","Shared business terms are now in one glossary."],["Upload in one click","The Smart Content Hub names and files reports for you."],["Q4 alignment sessions","KPI coverage reviews start next week."]].map((n, i) => `<div class="card" style="margin:0"><div style="height:90px;border-radius:10px;background:linear-gradient(135deg,var(--chip),${["#dfe7ef","#e2f2e6","#fbe4e1"][i % 3]});margin-bottom:10px"></div><b>${n[0]}</b><div class="sub" style="margin-top:4px">${n[1]}</div></div>`).join("")}</div>`;
+  else if (tab === "Page Analytics") { v.innerHTML = `<div class="kpis"><div class="kpi"><span class="sub">Visits (30 days)</span><b>4,812</b></div><div class="kpi"><span class="sub">Unique visitors</span><b>1,236</b></div><div class="kpi"><span class="sub">Uploads via hub</span><b>318</b></div><div class="kpi"><span class="sub">On-time submissions</span><b>84%</b></div></div><div class="card"><h3>Daily visits</h3><div style="height:260px;margin-top:10px"><canvas id="c"></canvas></div></div>`;
+    const days = Array.from({ length: 30 }, (_, i) => i + 1), vals = days.map((d) => Math.round(120 + 60 * Math.sin(d / 3) + (d % 7 > 4 ? -70 : 20) + d * 2));
+    chart = new Chart(document.getElementById("c"), { type: "line", data: { labels: days, datasets: [{ data: vals, borderColor: "#A9865F", backgroundColor: "rgba(169,134,95,.15)", fill: true, tension: .35, pointRadius: 0 }] }, options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } } } } }); }
+  else if (tab === "Dashboards & Reports") v.innerHTML = `<div class="grid3">${[["📊","Projects Portfolio","Power BI"],["🏛️","Leadership Practice Compliance","Power BI"],["🧭","Steering Management","Power BI"],["✅","Teams & SharePoint Checklist","Power BI"],["💬","Teams Activity","Power BI"],["🗂️","Project Module","Power Apps"]].map((d) => `<div class="card" style="margin:0;display:flex;gap:12px;align-items:center"><div class="ico">${d[0]}</div><div><b>${d[1]}</b><div class="sub">${d[2]}</div></div></div>`).join("")}</div>`;
+  else if (tab === "Documents") v.innerHTML = `<div class="card"><input placeholder="Search documents…" oninput="filterDocs(this.value)" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;background:var(--card);color:var(--ink)"><table><thead><tr><th>Type</th><th>Name</th><th>Folder</th><th>Modified</th></tr></thead><tbody id="dt">${DOCS.map((d) => `<tr><td><span class="ft ${d[0]}">${d[0].toUpperCase()}</span></td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join("")}</tbody></table></div>`;
+  else if (tab === "Approvals") v.innerHTML = `<div class="card"><h3>Waiting for your approval</h3><table style="margin-top:10px"><thead><tr><th>Request</th><th>Type</th><th>From</th><th></th></tr></thead><tbody>${[["New folder: Vendor Contracts","Folder request","Team member 04"],["New report: Weekly Risk Digest","Report set-up","Team member 11"],["Change due day: KPI Performance Pack","Report change","Team member 02"]].map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><button class="btn primary" onclick="this.closest('tr').remove();toast('Approved (demo)')">Approve</button> <button class="btn" onclick="this.closest('tr').remove();toast('Returned (demo)')">Return</button></td></tr>`).join("")}</tbody></table></div>`;
+  else if (tab === "Executive Compliance") v.innerHTML = `<div class="kpis"><div class="kpi"><span class="sub">Reports due this month</span><b>12</b></div><div class="kpi"><span class="sub">Submitted on time</span><b>9</b></div><div class="kpi"><span class="sub">Late</span><b>2</b></div><div class="kpi"><span class="sub">Missing</span><b>1</b></div></div><div class="card"><h3>By report</h3><table style="margin-top:10px"><thead><tr><th>Report</th><th>Frequency</th><th>Status</th></tr></thead><tbody>${REPORTS.map((r, i) => `<tr><td>${r.name}</td><td>${r.freq}</td><td><span class="pill ${i % 3 ? "ok" : ""}">${i % 3 ? "On time" : "Due soon"}</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+function filterDocs(q) { document.getElementById("dt").innerHTML = DOCS.filter((d) => d[1].toLowerCase().includes(q.toLowerCase())).map((d) => `<tr><td><span class="ft ${d[0]}">${d[0].toUpperCase()}</span></td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join(""); }
+function openUpload(name) { $("#rep").innerHTML = REPORTS.map((r) => `<option>${r.name}</option>`).join(""); if (name) $("#fname").value = name.toLowerCase().replace(/ /g, "_") + "_dec_2026.docx"; detect(); $("#up").classList.add("open"); }
+function closeUpload() { $("#up").classList.remove("open"); }
+function detect() {
+  const f = $("#fname").value.toLowerCase();
+  let best = REPORTS[0], score = -1;
+  REPORTS.forEach((r) => { const s = r.key.filter((k) => f.includes(k)).length; if (s > score) { score = s; best = r; } });
+  $("#rep").value = best.name;
+  $("#cr").textContent = score >= 2 ? "high confidence" : score === 1 ? "medium confidence" : "please choose";
+  $("#cr").className = "conf " + (score >= 2 ? "hi" : "md");
+  const m = Object.keys(MONTHS).find((k) => f.includes(k)); const y = (f.match(/20\d\d/) || ["2026"])[0];
+  $("#per").value = (m ? MONTHS[m] : "Dec") + " " + y;
+  $("#cp").textContent = m ? "detected" : "assumed"; $("#cp").className = "conf " + (m ? "hi" : "md");
+  const ext = (f.split(".").pop() || "xlsx");
+  $("#std").value = `TRN_${best.name.replace(/ /g, "")}_${best.freq}_${$("#per").value.replace(" ", "")}.${ext}`;
+  $("#dest").value = `Transformation › Documents › ${best.folder}`;
+}
+$("#rep") && document.addEventListener("change", (e) => { if (e.target.id === "rep") { const r = REPORTS.find((x) => x.name === e.target.value); $("#std").value = $("#std").value.replace(/TRN_[^_]+_[^_]+/, `TRN_${r.name.replace(/ /g, "")}_${r.freq}`); $("#dest").value = `Transformation › Documents › ${r.folder}`; } });
+function doUpload() { closeUpload(); toast("Uploaded with metadata: " + $("#std").value + " (demo)"); DOCS.unshift([$("#std").value.split(".").pop(), $("#std").value, $("#dest").value.split("› ").pop(), "Just now"]); tab = "Overview"; ftype = "All"; render(); }
+try { const h = new URLSearchParams(location.hash.slice(1)); if (h.get("theme")) document.documentElement.dataset.theme = h.get("theme"); if (h.get("tab")) tab = h.get("tab"); } catch (e) {}
+render();
+</script>
+</body>
+</html>
