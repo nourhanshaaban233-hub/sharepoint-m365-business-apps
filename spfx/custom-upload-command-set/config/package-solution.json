@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
   "solution": {
-    "name": "objectivesmodule-client-side-solution",
+    "name": "custom-upload-command-set-client-side-solution",
     "id": "d5bb092b-da0d-43a1-83e9-1885f6df6551",
     "version": "1.0.0.0",
     "includeClientSideAssets": true,
@@ -16,10 +16,10 @@
     },
     "metadata": {
       "shortDescription": {
-        "default": "objectivesmodule description"
+        "default": "Adds an Upload button to document libraries that opens the Smart Document Uploader"
       },
       "longDescription": {
-        "default": "objectivesmodule description"
+        "default": "Adds an Upload button to document libraries that opens the Smart Document Uploader"
       },
       "screenshotPaths": [],
       "videoUrl": "",
@@ -41,6 +41,6 @@
     ]
   },
   "paths": {
-    "zippedPackage": "solution/objectivesmodule.sppkg"
+    "zippedPackage": "solution/custom-upload-command-set.sppkg"
   }
 }

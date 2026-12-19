@@ -1,73 +1,51 @@
-# objectivesmodule
+# 🔘 SPFx Upload Command Set
 
-## Summary
+**Adds an *Upload* button to the toolbar of SharePoint document libraries.** The button opens the [Smart Document Uploader](../../pages/smart-document-uploader/README.md) in a dialog, so users upload through the guided, standardised flow instead of the default upload.
 
-Short summary on functionality and used technologies.
-
-[picture of the solution in action, if possible]
-
-## Used SharePoint Framework Version
-
-![version](https://img.shields.io/badge/version-1.19.0-green.svg)
-
-## Applies to
-
-- [SharePoint Framework](https://aka.ms/spfx)
-- [Microsoft 365 tenant](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
-
-> Get your own free development tenant by subscribing to [Microsoft 365 developer program](http://aka.ms/o365devprogram)
-
-## Prerequisites
-
-> Any special pre-requisites?
-
-## Solution
-
-| Solution    | Author(s)                                               |
-| ----------- | ------------------------------------------------------- |
-| folder name | Author details (name, company, twitter alias with link) |
-
-## Version history
-
-| Version | Date             | Comments        |
-| ------- | ---------------- | --------------- |
-| 1.1     | March 10, 2021   | Update comment  |
-| 1.0     | January 29, 2021 | Initial release |
-
-## Disclaimer
-
-**THIS CODE IS PROVIDED _AS IS_ WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**
+![SPFx](https://img.shields.io/badge/SPFx-1.19-3178C6)
+![TypeScript](https://img.shields.io/badge/TypeScript-4.7-3178C6?logo=typescript&logoColor=white)
+![Node](https://img.shields.io/badge/Node-18.17-339933?logo=nodedotjs&logoColor=white)
 
 ---
 
-## Minimal Path to Awesome
+## How it works
 
-- Clone this repository
-- Ensure that you are at the solution folder
-- in the command-line run:
-  - **npm install**
-  - **gulp serve**
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant L as Document library
+    participant C as CustomUploadButtonCommandSet
+    participant D as IFrameDialog
+    participant P as Smart Document Uploader page
+    U->>L: Opens a library
+    L->>C: onInit → command made visible
+    U->>C: Clicks "Upload"
+    C->>D: onExecute('COMMAND_1') → dialog.show()
+    D->>P: Loads the uploader in an iframe
+    P-->>U: Guided upload with metadata
+```
 
-> Include any additional steps as needed.
+## Key files
 
-## Features
+| File | Purpose |
+|---|---|
+| `src/extensions/customUploadButton/CustomUploadButtonCommandSet.ts` | The command set: shows the button and opens `IFrameDialog` |
+| `src/extensions/customUploadButton/CustomUploadButtonCommandSet.manifest.json` | Declares the command and its title |
+| `config/package-solution.json` | Packages the `.sppkg` for the App Catalog |
 
-Description of the extension that expands upon high-level summary above.
+Change the iframe URL in `CustomUploadButtonCommandSet.ts` to the page that hosts your uploader.
 
-This extension illustrates the following concepts:
+## Build and deploy
 
-- topic 1
-- topic 2
-- topic 3
+```bash
+npm install
+gulp serve                 # debug against a library
+gulp bundle --ship
+gulp package-solution --ship   # → sharepoint/solution/custom-upload-command-set.sppkg
+```
 
-> Notice that better pictures and documentation will increase the sample usage and the value you are providing for others. Thanks for your submissions advance.
+Upload the `.sppkg` to the tenant **App Catalog** and add the app to the site.
 
-> Share your web part with others through Microsoft 365 Patterns and Practices program to get visibility and exposure. More details on the community, open-source projects and other activities from http://aka.ms/m365pnp.
+---
 
-## References
-
-- [Getting started with SharePoint Framework](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
-- [Building for Microsoft teams](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/build-for-teams-overview)
-- [Use Microsoft Graph in your solution](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/web-parts/get-started/using-microsoft-graph-apis)
-- [Publish SharePoint Framework applications to the Marketplace](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/publish-to-marketplace-overview)
-- [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp) - Guidance, tooling, samples and open-source controls for your Microsoft 365 development
+[← Back to SharePoint & M365 Solutions](../../README.md) · **Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)

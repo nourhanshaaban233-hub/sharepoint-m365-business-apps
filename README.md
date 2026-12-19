@@ -26,6 +26,24 @@ Custom SharePoint Online applications, automation and integrations I built for a
 | [`pages/powerbi-semantic-model-test/`](pages/powerbi-semantic-model-test) | Connection tester for a Power BI semantic model: REST `executeQueries` and embed | Power BI REST API |
 | [`powershell/`](powershell) | `Export-TermStore.ps1`: exports the managed-metadata Term Store with its full hierarchy to CSV, used to audit taxonomy against master data | PnP PowerShell |
 
+📖 **Every solution has its own README** with an architecture diagram, features and deploy steps:
+[Compliance Evaluator](report-compliance-evaluator/README.md) · [Strategic Task Manager](pages/strategic-task-manager/README.md) · [Smart Uploader](pages/smart-document-uploader/README.md) · [Strategy Analytics](pages/site-analytics/README.md) · [Governance Calendar](governance-calendar/README.md) · [SPFx Upload Button](spfx/custom-upload-command-set/README.md) · [Power BI Connection Tester](pages/powerbi-semantic-model-test/README.md) · [Term Store Export](powershell/README.md)
+
+### How the solutions fit together
+
+```mermaid
+flowchart LR
+    BTN[SPFx Upload button] --> UPL[Smart Document Uploader]
+    UPL -->|standard name + metadata| LIB[(Department libraries)]
+    LIB --> EVAL[Report Compliance Evaluator<br/>score / 100]
+    TS[Term Store export] -.audits.-> LIB
+    LISTS[(Strategy lists)] --> STM[Strategic Task Manager]
+    LISTS --> AN[Strategy Analytics]
+    GOV[(Governance list)] --> CAL[Governance Calendar]
+    EVAL & AN --> PBI[Power BI dashboards]
+    PBT[Power BI connection tester] -.validates.-> PBI
+```
+
 ---
 
 ## 1 · Report Compliance Evaluator
