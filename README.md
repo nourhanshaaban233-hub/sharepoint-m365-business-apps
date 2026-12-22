@@ -1,15 +1,21 @@
-# 🧩 SharePoint & Microsoft 365 Solutions
+# 🧩 SharePoint and Microsoft 365 Solutions
 
-Custom SharePoint Online applications, automation and integrations I built for a multi-entity healthcare group. They replace manual follow-up with live pages, automatic scoring and governed document flows.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
+  <img src="assets/overview-light.svg" width="100%" alt="SharePoint pages and tools that replace manual follow-up. Department homepage with buttons to upload, request and approve reports, above the main folders. 8 solutions, one live demo. 100 points to score every report.">
+</picture>
 
-![SharePoint](https://img.shields.io/badge/SharePoint-REST%20API-038387)
-![SPFx](https://img.shields.io/badge/SPFx-TypeScript-3178C6?logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-jQuery%20%7C%20Chart.js-F7DF1E?logo=javascript&logoColor=black)
-![Flask](https://img.shields.io/badge/Python-Flask-000000?logo=flask&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-PnP-5391FE?logo=powershell&logoColor=white)
+Eight SharePoint tools I built for a healthcare group. They help teams upload the right report, find documents and see what is due.
 
-> **Sanitised for publication.** Tenant and site addresses, environment/app IDs, people, e-mail addresses and every data file were removed or replaced (`contoso.sharepoint.com`, `user01@contoso.com`, `Department 01`). Credentials are read from environment variables. No production data is included.
+- **Problem:** Reports arrived late, in the wrong place or with the wrong name, and checking them by hand took days every month.
+- **What I did:** Built one homepage for every department, a smart uploader, a task manager, and an app that scores each report.
+- **Result:** Every report gets a score out of 100 automatically, and the check now takes minutes instead of days.
+
+**[▶ Try the live homepage](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · [See all eight solutions](#whats-inside)
+
+*SharePoint REST, SPFx, JavaScript, Python, Flask, SQL Server, PowerShell*
+
+> **Work project.** The logic and structure are real. Company names, addresses, people and data were removed.
 
 ---
 
@@ -57,8 +63,6 @@ flowchart LR
     classDef c6 fill:#E2F4D8,stroke:#4C8A2B,stroke-width:1.5px,color:#24451A
     class STM c6
 ```
-
----
 
 ## 1 · Report Compliance Evaluator
 
@@ -114,8 +118,6 @@ python app.py
 
 > **Next version:** replace user-password sign-in with an Entra ID app registration (app-only, certificate) and Microsoft Graph, so no user credentials are ever held in the session.
 
----
-
 ## 2 · Strategic Task Manager (SharePoint page)
 
 A single-page app embedded in SharePoint that turns three lists (**Objectives**, **Tasks**, **Task Updates**) into a management cockpit.
@@ -163,8 +165,6 @@ Users drop a file. The page **guesses which report it is** by fuzzy-matching the
 
 A lightweight script embedded in a page from *SiteAssets*. It reads the governance schedule from a SharePoint list, works out each item's status (upcoming / due / overdue / done) and renders a colour-coded calendar. `gov-calendar-diagnostic.js` lists a site's lists and columns to make setup quick.
 
----
-
 ## Governance architecture (context)
 
 These solutions sit on a SharePoint & Teams governance model that I designed and that is live in production:
@@ -175,4 +175,4 @@ These solutions sit on a SharePoint & Teams governance model that I designed and
 
 ---
 
-**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)
+**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221) · [More projects](https://github.com/nourhanshaaban233-hub)

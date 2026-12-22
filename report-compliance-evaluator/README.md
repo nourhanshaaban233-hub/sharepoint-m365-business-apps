@@ -2,10 +2,7 @@
 
 **Did every department upload the right report, to the right place, on time, with real new data?** This Flask app checks hundreds of SharePoint uploads against a reference database and gives each report a **compliance score out of 100**. Before it, the check was done by hand and took days every month.
 
-![Python](https://img.shields.io/badge/Python-Flask-000000?logo=flask&logoColor=white)
-![SharePoint](https://img.shields.io/badge/SharePoint-REST%20API-038387)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-openpyxl-150458?logo=pandas)
+*Python, Flask, SharePoint REST, SQL Server, pandas*
 
 ---
 

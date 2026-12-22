@@ -2,9 +2,7 @@
 
 **Which leaders submitted their monthly updates, how far each department is with its objectives, and how objectives break down into projects, processes and KPIs.** This analytics page sits on the same SharePoint lists as the [Strategic Task Manager](../strategic-task-manager/README.md).
 
-![SharePoint](https://img.shields.io/badge/SharePoint-REST%20API-038387)
-![Chart.js](https://img.shields.io/badge/Chart.js-charts-FF6384?logo=chartdotjs&logoColor=white)
-![html2canvas](https://img.shields.io/badge/Export-table%20as%20image-2C62A0)
+*SharePoint REST, JavaScript, Chart.js*
 
 ---
 

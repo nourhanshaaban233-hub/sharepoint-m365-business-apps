@@ -2,10 +2,7 @@
 
 **One page where leaders, the strategy office and executive assistants follow every strategic objective down to its tasks, updates and comments.** It's a single-page app embedded in SharePoint Online, with no servers to run: everything is read and written through the SharePoint REST API.
 
-![SharePoint](https://img.shields.io/badge/SharePoint-REST%20API-038387)
-![JavaScript](https://img.shields.io/badge/JavaScript-jQuery-F7DF1E?logo=javascript&logoColor=black)
-![Chart.js](https://img.shields.io/badge/Chart.js-datalabels-FF6384?logo=chartdotjs&logoColor=white)
-![Size](https://img.shields.io/badge/Single%20file-~7k%20lines-5A48C2)
+*SharePoint REST, JavaScript, jQuery, Chart.js*
 
 ---
 

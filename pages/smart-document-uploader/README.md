@@ -2,9 +2,7 @@
 
 **Drop a file and the page works out which report it is, what it should be called and where it belongs.** It then uploads the file with the right metadata. Users no longer need to remember naming rules or library paths.
 
-![SharePoint](https://img.shields.io/badge/SharePoint-REST%20API-038387)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
-![Matching](https://img.shields.io/badge/Fuzzy-matching-0A7D70)
+*SharePoint REST, JavaScript, fuzzy matching*
 
 ---
 

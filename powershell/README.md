@@ -2,8 +2,7 @@
 
 **Export the whole SharePoint managed-metadata Term Store, with every term's full path, to one CSV.** I used it to audit the taxonomy against master data in Dataverse, so every department, entity and report category in SharePoint matches the source of truth.
 
-![PowerShell](https://img.shields.io/badge/PowerShell-PnP-5391FE?logo=powershell&logoColor=white)
-![SharePoint](https://img.shields.io/badge/SharePoint-Term%20Store-038387)
+*PnP PowerShell, SharePoint Term Store*
 
 ---
 

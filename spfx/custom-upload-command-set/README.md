@@ -2,9 +2,7 @@
 
 **Adds an *Upload* button to the toolbar of SharePoint document libraries.** The button opens the [Smart Document Uploader](../../pages/smart-document-uploader/README.md) in a dialog, so users upload through the guided, standardised flow instead of the default upload.
 
-![SPFx](https://img.shields.io/badge/SPFx-1.19-3178C6)
-![TypeScript](https://img.shields.io/badge/TypeScript-4.7-3178C6?logo=typescript&logoColor=white)
-![Node](https://img.shields.io/badge/Node-18.17-339933?logo=nodedotjs&logoColor=white)
+*SharePoint Framework 1.19, TypeScript, Node 18*
 
 ---
 

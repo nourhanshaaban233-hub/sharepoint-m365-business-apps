@@ -2,8 +2,7 @@
 
 **A colour-coded calendar of every governance deadline, built from a plain SharePoint list.** It's a lightweight script with no build step and no framework, and it is ready to embed on any modern page.
 
-![SharePoint](https://img.shields.io/badge/SharePoint-REST%20API-038387)
-![JavaScript](https://img.shields.io/badge/JavaScript-no%20framework-F7DF1E?logo=javascript&logoColor=black)
+*SharePoint REST, JavaScript*
 
 ---
 

@@ -1,19 +1,27 @@
-# 🏠 Department Workspace Homepage · Smart Content Hub
+# 🏠 Department Workspace Homepage
 
-**One homepage template that gives every department, in a group of 2,000+ employees, the same front door:** upload and manage reports, see what's due, find documents, follow news and open the department's dashboards and apps. The page is data-driven: each department's banner, folders, report calendar and links come from Dataverse, so the same page works on every site without editing.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="overview-dark.svg">
+  <img src="overview-light.svg" width="100%" alt="Upload reports, see what is due, find documents. Recent documents on the left and upcoming reports with Submit buttons on the right. 2,000+ employees in the group. 1 template for all departments.">
+</picture>
 
-![SharePoint](https://img.shields.io/badge/SharePoint-modern%20page-038387?logo=microsoftsharepoint&logoColor=white)
-![Dataverse](https://img.shields.io/badge/Dataverse-driven-0B556A)
-![JavaScript](https://img.shields.io/badge/JavaScript-custom%20web%20part-F7DF1E?logo=javascript&logoColor=black)
-![Prototype](https://img.shields.io/badge/Prototype-interactive-A9865F)
+One SharePoint homepage that works for every department, in a group of more than 2,000 employees.
 
-> **Work project, published as a sanitised case study.** Layout and behaviour are real; the prototype uses made-up departments, reports and documents.
+- **Problem:** Every department had a different page. People did not know where to upload a report, what to call it or when it was due.
+- **What I did:** Built one template. Each department's banner, folders, due dates and links come from data, so nobody edits the page.
+- **Result:** Uploading the right report, with the right name, in the right place takes one click. A new department needs new rows, not a new page.
 
-**[▶ Open the live prototype](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)**. Click the tabs and filters, and try **Upload report** or a **Submit** button.
+**[▶ Try the live demo](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · [How uploading works](#upload-flow-smart-content-hub)
 
-<p align="center"><a href="https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html"><img src="prototype-homepage.png" width="92%" alt="Department workspace homepage prototype"></a></p>
+*SharePoint, Dataverse, JavaScript*
+
+> **Work project.** The layout and behaviour are real. The demo uses made-up departments, reports and documents.
 
 ---
+
+## The full page
+
+<p align="center"><a href="https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html"><img src="prototype-homepage.png" width="92%" alt="The whole department homepage, with made-up data"></a></p>
 
 ## The business problem
 
@@ -101,8 +109,6 @@ sequenceDiagram
 - **The right report in the right place:** standard names and metadata at upload are what make automatic compliance scoring possible ([Report Compliance Evaluator](../report-compliance-evaluator/README.md)).
 - **Due dates where people work:** the calendar and the Submit button turn a policy document into a daily habit.
 - **Measurable adoption:** page visits and hub uploads show which departments actually use their site.
-
-> **In one sentence:** I turned scattered, inconsistent department sites into one data-driven workspace template where uploading the right report, on time, in the right place takes one click.
 
 ## Related
 
