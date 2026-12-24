@@ -39,7 +39,7 @@ VALUES
 -- Insert links for business units
 INSERT INTO Links (link_type, link_url, department_id, business_unit_id)
 VALUES
-('ARC','https://contoso.sharepoint.com/sites/ARC/BD/',1,9)
+('Unit 02','https://contoso.sharepoint.com/sites/unit-02/BD/',1,9)
 
 -- Create DocumentLibraries Table
 CREATE TABLE DocumentLibraries (
@@ -93,7 +93,7 @@ INSERT INTO GroupReports (
     department_id, 
     folder_name
 ) VALUES 
-    (1, 'EGY CSE Monthly Report', 'Monthly Report', 20, null, 'Monthly', 2, 1, 'Monthly Report')
+    (1, 'Region 1 Service Monthly Report', 'Monthly Report', 20, null, 'Monthly', 2, 1, 'Monthly Report')
 
 select * from GroupReports
 -- Create RegionReports Table
@@ -125,10 +125,10 @@ INSERT INTO RegionReports (
     region_id, 
     folder_name
 ) VALUES 
-    (1, 'EGY CSE Monthly Report', 'Monthly Report' ,15, null , 'Monthly', 1, 1, 2, 'Monthly Reports'),
-    (2, 'EGY CSE Weekly Report Week 1', 'Weekly Report', null, 'Week 1', 'Weekly', 1, 1, 2, 'Weekly Reports'),
-	(3, 'EGY CSE Weekly Report Week 2', 'Weekly Report', null, 'Week 2', 'Weekly', 1, 1, 2, 'Weekly Reports'),
-	(4, 'EGY CSE Weekly Report Week 3', 'Weekly Report', null, 'Week 3', 'Weekly', 1, 1, 2, 'Weekly Reports')
+    (1, 'Region 1 Service Monthly Report', 'Monthly Report' ,15, null , 'Monthly', 1, 1, 2, 'Monthly Reports'),
+    (2, 'Region 1 Service Weekly Report Week 1', 'Weekly Report', null, 'Week 1', 'Weekly', 1, 1, 2, 'Weekly Reports'),
+	(3, 'Region 1 Service Weekly Report Week 2', 'Weekly Report', null, 'Week 2', 'Weekly', 1, 1, 2, 'Weekly Reports'),
+	(4, 'Region 1 Service Weekly Report Week 3', 'Weekly Report', null, 'Week 3', 'Weekly', 1, 1, 2, 'Weekly Reports')
 select * from RegionReports
 
 -- Create BusinessUnitReports Table
@@ -160,7 +160,7 @@ FROM
 JOIN
     BusinessUnits BU ON BR.business_unit_id = BU.business_unit_id
 WHERE
-    BU.business_unit_name = 'AMH'; -- Use a single '=' for comparison
+    BU.business_unit_name = 'Unit 01'; -- Use a single '=' for comparison
 
 select * from RegionReports
 INSERT INTO BusinessUnitReports (
@@ -200,7 +200,7 @@ INSERT INTO BusinessUnitReports (
 	('Monthly Exclusive NPS Report','Monthly report', 5 ,null, 'Monthly', 10 , 1, 2, 9, null),
 	( 'Monthly OPD doctor satisfaction Report', 'Monthly report', 5 ,null, 'Monthly', 10 , 1, 2, 9, null),
 	('Monthly PX Manager Report','Monthly report', 5 ,null, 'Monthly', 10 , 1, 2, 9, null),
-	('Monthly ARC Event Plan Report','Monthly report', 5 ,null, 'Monthly', 10 , 1, 2, 9, null)
+	('Monthly Unit 02 Event Plan Report','Monthly report', 5 ,null, 'Monthly', 10 , 1, 2, 9, null)
 
 
 SELECT 
@@ -234,7 +234,7 @@ JOIN
 JOIN
     BusinessUnits BU ON BR.business_unit_id = BU.business_unit_id
 WHERE
-    BU.business_unit_name = 'ASH'; -- Replace with the actual business unit name
+    BU.business_unit_name = 'Unit 03'; -- Replace with the actual business unit name
 
 
 -- Query to map RegionReports with actual values
