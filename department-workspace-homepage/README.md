@@ -1,9 +1,11 @@
 # 🏠 Department Workspace Homepage
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="overview-dark.svg">
-  <img src="overview-light.svg" width="100%" alt="Upload reports, see what is due, find documents. Recent documents on the left and upcoming reports with Submit buttons on the right. 2,000+ employees in the group. 1 template for all departments.">
+  <img src="overview-light.svg" width="480" alt="Upload reports, see what is due, find documents. Recent documents on the left and upcoming reports with Submit buttons on the right. 2,000+ employees in the group. 1 template for all departments.">
 </picture>
+</p>
 
 One SharePoint homepage that works for every department, in a group of more than 2,000 employees.
 
