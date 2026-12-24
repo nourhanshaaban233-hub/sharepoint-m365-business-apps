@@ -1,9 +1,11 @@
 # 🧩 SharePoint and Microsoft 365 Solutions
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="100%" alt="SharePoint pages and tools that replace manual follow-up. Department homepage with buttons to upload, request and approve reports, above the main folders. 8 solutions, one live demo. 100 points to score every report.">
+  <img src="assets/overview-light.svg" width="480" alt="SharePoint pages and tools that replace manual follow-up. Department homepage with buttons to upload, request and approve reports, above the main folders. 8 solutions, one live demo. 100 points to score every report.">
 </picture>
+</p>
 
 Eight SharePoint tools I built for a healthcare group. They help teams upload the right report, find documents and see what is due.
 
