@@ -13,7 +13,7 @@ Eight SharePoint tools I built for a healthcare group. They help teams upload th
 - **What I did:** Built one homepage for every department, a smart uploader, a task manager, and an app that scores each report.
 - **Result:** Every report gets a score out of 100 automatically, and the check now takes minutes instead of days.
 
-**[▶ Try the live homepage](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · [See all eight solutions](#whats-inside)
+**[▶ Try the live homepage](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · **[Guided tour](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html?tour)** · [See all eight solutions](#whats-inside)
 
 *SharePoint REST, SPFx, JavaScript, Python, Flask, SQL Server, PowerShell*
 

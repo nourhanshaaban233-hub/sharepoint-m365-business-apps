@@ -13,7 +13,7 @@ One SharePoint homepage that works for every department, in a group of more than
 - **What I did:** Built one template. Each department's banner, folders, due dates and links come from data, so nobody edits the page.
 - **Result:** Uploading the right report, with the right name, in the right place takes one click. A new department needs new rows, not a new page.
 
-**[▶ Try the live demo](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · [How uploading works](#upload-flow-smart-content-hub)
+**[▶ Try the live demo](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · **[Guided tour](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html?tour)** · [How uploading works](#upload-flow-smart-content-hub)
 
 *SharePoint, Dataverse, JavaScript*
 
