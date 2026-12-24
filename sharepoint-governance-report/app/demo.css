@@ -1,0 +1,7 @@
+.demo{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-bottom:5px}
+.demo button,.demo a{font:600 12px "Segoe UI",system-ui,sans-serif;color:#2F5553;border:1px solid #9DBCB8;background:#FBFCFC;border-radius:6px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.demo button{background:#47726F;border-color:#47726F;color:#fff}
+.demo button:hover,.demo a:hover{background:#EAF2F1;color:#2F5553}
+@media(max-width:600px){.topbar-meta{text-align:left!important}.demo{justify-content:flex-start}}
+/* During the tour the bars scroll with the page, so nothing covers the part that is shown. */
+body:has(.gt) .topbar,body:has(.gt) .tabs{position:static}

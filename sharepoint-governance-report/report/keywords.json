@@ -1,0 +1,27 @@
+{
+  "exact": {
+    "Plan": ["project plan", "budget plan", "distribution plan", "resource plan", "business plan", "strategic plan", "program management plan", "target setting", "strategy setting", "risk assessment", "swot analysis", "job description", "policies and procedures", "five years"],
+    "Do": ["task list", "production plan", "execution plan", "work instruction", "training materials", "attendance record", "meeting minutes", "operational log", "round management form", "asset management", "request form", "implementation guide", "gantt chart"],
+    "Check": ["monthly report", "weekly report", "daily report", "stock control report", "quality assurance", "check list", "cost saving", "complaint management", "breakdown report", "patient experience", "audit report", "training evaluation", "satisfaction survey", "progress report"],
+    "Act": ["corrective action", "improvement plan", "development plan", "decision list", "issue log", "lessons learned", "project closure", "action plan", "recovery plan"]
+  },
+  "general": {
+    "Plan": ["strategy", "strategic", "objective", "policy", "policies", "procedure", "budget", "target", "plan", "planning", "structure", "charter", "guideline", "matrix", "protocol", "costing", "pricing", "proposal", "forecast", "manpower", "roles", "standards"],
+    "Do": ["execution", "operational", "training", "materials", "records", "log", "logs", "form", "minutes", "survey", "database", "implementation", "production", "delegation", "instruction", "activities", "brochure", "offers", "approval"],
+    "Check": ["dashboard", "performance", "audit", "kpi", "feedback", "monitoring", "analysis", "achievement", "utilization", "productivity", "compliance", "evaluation", "trend", "breakdown", "profitability", "conclusion", "weekly", "daily", "monthly", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"],
+    "Act": ["corrective", "improvement", "action", "decision", "revision", "efficiency", "misuse", "reconciliation", "solution", "maintenance", "updated", "review"]
+  },
+  "stop_words": ["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "it", "of", "on", "or", "the", "to", "with", "final", "copy", "new", "version", "draft"],
+  "close_match": {"similar": 0.8, "shortest_word": 5, "shortest_keyword": 6},
+  "skip_types": ["aspx", "jpg", "jpeg", "png", "bmp", "jfif", "gif", "mp4", "webm", "srt", "msg", "eml", "one", "onetoc2", "url", "tmp", "html"],
+  "skip_names": ["template"],
+  "file_types": {
+    "Document": ["docx", "doc", "pdf", "txt", "rtf"],
+    "Spreadsheet": ["xlsx", "xls", "xlsm", "xlsb", "csv"],
+    "Presentation": ["pptx", "ppt", "ppsx"],
+    "Drawing": ["vsdx", "vsd", "bpmn", "ai"],
+    "Project file": ["mpp"],
+    "Compressed": ["zip", "rar"]
+  },
+  "processes": ["Planning", "Budgeting", "Operations", "Monitoring", "Quality", "People", "Purchasing"]
+}

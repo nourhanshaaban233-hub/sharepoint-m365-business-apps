@@ -3,19 +3,19 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="480" alt="SharePoint pages and tools that replace manual follow-up. Department homepage with buttons to upload, request and approve reports, above the main folders. 8 solutions, one live demo. 100 points to score every report.">
+  <img src="assets/overview-light.svg" width="480" alt="SharePoint pages and tools that replace manual follow-up. Department homepage with buttons to upload, request and approve reports, above the main folders. 9 solutions, 2 live demos. 100 points to score every report.">
 </picture>
 </p>
 
-Eight SharePoint tools I built for a healthcare group. They help teams upload the right report, find documents and see what is due.
+Nine SharePoint tools I built for a healthcare group. They help teams upload the right report, find documents, see what is due and keep every site in order.
 
 - **Problem:** Reports arrived late, in the wrong place or with the wrong name, and checking them by hand took days every month.
-- **What I did:** Built one homepage for every department, a smart uploader, a task manager, and an app that scores each report.
+- **What I did:** Built one homepage for every department, a smart uploader, a task manager, an app that scores each report, and a report that checks every site.
 - **Result:** Every report gets a score out of 100 automatically, and the check now takes minutes instead of days.
 
-**[▶ Try the live homepage](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · **[Guided tour](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html?tour)** · [See all eight solutions](#whats-inside) · **[Technical guide](TECHNICAL.md)**
+**[▶ Try the live homepage](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)** · **[Guided tour](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html?tour)** · **[▶ Try the governance report](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/sharepoint-governance-report/prototype.html)** · [See all nine solutions](#whats-inside) · **[Technical guide](TECHNICAL.md)**
 
-*SharePoint REST, SPFx, JavaScript, Python, Flask, SQL Server, PowerShell*
+*SharePoint REST, SPFx, JavaScript, Python, Flask, SQL Server, Microsoft Graph, PowerShell*
 
 > **Work project.** The logic and structure are real. Company names, addresses, people and data were removed.
 
@@ -27,6 +27,7 @@ Eight SharePoint tools I built for a healthcare group. They help teams upload th
 |---|---|---|
 | [`department-workspace-homepage/`](department-workspace-homepage) | **Department Workspace Homepage · Smart Content Hub**: one data-driven homepage template for every department, with report upload and naming, folders, recent documents, a due-report calendar, quick links and analytics. [▶ Live prototype](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html) | SharePoint · JavaScript · Dataverse |
 | [`report-compliance-evaluator/`](report-compliance-evaluator) | **Report Compliance Evaluator**: scores every department's monthly report submissions automatically (on time, right place, right name, metadata, no empty sheets, no copy-paste from last month) | Python · Flask · SharePoint REST (Office365-REST-Python-Client) · SQL Server · pandas |
+| [`sharepoint-governance-report/`](sharepoint-governance-report) | **SharePoint Governance Report**: reads every site of about 30 departments, gives each one a risk score out of 100 with its reasons, and tags every file by phase (Plan, Do, Check, Act), process and type. Writes a dashboard and an Excel workbook. [▶ Live demo](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/sharepoint-governance-report/prototype.html) | Python · Microsoft Graph · openpyxl · JavaScript |
 | [`pages/strategic-task-manager/`](pages/strategic-task-manager) | **Strategic Task Manager**: objectives → tasks hierarchy with live status, monthly performance trend, updates, comments, bulk upload and role-based views | SharePoint REST · JavaScript · Chart.js · html2canvas |
 | [`pages/smart-document-uploader/`](pages/smart-document-uploader) | **Smart Document Uploader**: detects which report a file is from its name (fuzzy match), proposes the standard file name and metadata, and uploads it to the right library and folder | SharePoint REST · JavaScript |
 | [`pages/site-analytics/`](pages/site-analytics) | **Strategy Analytics**: leaders' submission compliance per month, department summaries, objective → project → KPI hierarchy, export table as image | SharePoint REST · Chart.js |
@@ -35,7 +36,7 @@ Eight SharePoint tools I built for a healthcare group. They help teams upload th
 | [`powershell/`](powershell) | `Export-TermStore.ps1`: exports the managed-metadata Term Store with its full hierarchy to CSV, used to audit taxonomy against master data | PnP PowerShell |
 
 📖 **Every solution has its own README** with an architecture diagram, features and deploy steps:
-[Department Workspace Homepage](department-workspace-homepage/README.md) · [Compliance Evaluator](report-compliance-evaluator/README.md) · [Strategic Task Manager](pages/strategic-task-manager/README.md) · [Smart Uploader](pages/smart-document-uploader/README.md) · [Strategy Analytics](pages/site-analytics/README.md) · [Governance Calendar](governance-calendar/README.md) · [SPFx Upload Button](spfx/custom-upload-command-set/README.md) · [Term Store Export](powershell/README.md)
+[Department Workspace Homepage](department-workspace-homepage/README.md) · [Compliance Evaluator](report-compliance-evaluator/README.md) · [SharePoint Governance Report](sharepoint-governance-report/README.md) · [Strategic Task Manager](pages/strategic-task-manager/README.md) · [Smart Uploader](pages/smart-document-uploader/README.md) · [Strategy Analytics](pages/site-analytics/README.md) · [Governance Calendar](governance-calendar/README.md) · [SPFx Upload Button](spfx/custom-upload-command-set/README.md) · [Term Store Export](powershell/README.md)
 
 ### How the solutions fit together
 
@@ -45,6 +46,7 @@ flowchart LR
     BTN[SPFx Upload button] --> UPL[Smart Document Uploader]
     UPL -->|standard name + metadata| LIB[(Department libraries)]
     LIB --> EVAL[Report Compliance Evaluator<br/>score / 100]
+    LIB --> GR[SharePoint Governance Report<br/>site risk + file tags]
     TS[Term Store export] -.audits.-> LIB
     LISTS[(Strategy lists)] --> STM[Strategic Task Manager]
     LISTS --> AN[Strategy Analytics]
@@ -57,7 +59,7 @@ flowchart LR
     classDef c2 fill:#FCE3DA,stroke:#E07A5F,stroke-width:1.5px,color:#6B2A17
     class LIB,CAL c2
     classDef c3 fill:#DCEBFB,stroke:#2C62A0,stroke-width:1.5px,color:#12345C
-    class EVAL,PBI c3
+    class EVAL,PBI,GR c3
     classDef c4 fill:#FDF1D2,stroke:#C98A0B,stroke-width:1.5px,color:#5C3E00
     class TS c4
     classDef c5 fill:#FBE0EC,stroke:#C2477D,stroke-width:1.5px,color:#5E1638
@@ -166,6 +168,14 @@ Users drop a file. The page **guesses which report it is** by fuzzy-matching the
 ## 4 · Governance Compliance Calendar
 
 A lightweight script embedded in a page from *SiteAssets*. It reads the governance schedule from a SharePoint list, works out each item's status (upcoming / due / overdue / done) and renders a colour-coded calendar. `gov-calendar-diagnostic.js` lists a site's lists and columns to make setup quick.
+
+## 5 · SharePoint Governance Report
+
+A Python report that reads every site of about 30 departments. It answers two questions: **which sites need help first**, and **what kind of work is inside them**.
+
+<p align="center"><a href="https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/sharepoint-governance-report/prototype.html"><img src="sharepoint-governance-report/prototype-overview.png" width="620" alt="The governance report: 161 sites, compliance and empty folders for each department"></a></p>
+
+Each site gets a risk score from missing details, empty folders and last activity. Each file gets three tags: phase, process and type. **[Start the guided tour](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/sharepoint-governance-report/prototype.html?tour)** · [How it works](sharepoint-governance-report/TECHNICAL.md)
 
 ## Governance architecture (context)
 

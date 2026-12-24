@@ -129,6 +129,7 @@ flowchart LR
 | Strategy analytics | Lists of updates | Counts who sent updates each month | Charts and a picture to share |
 | Upload button (SPFx) | Click in a library | Opens the uploader in a window | The page in a dialog |
 | Term export | Term Store | Walks through groups, sets and terms | CSV file with the full path |
+| [SharePoint governance report](sharepoint-governance-report/TECHNICAL.md) | All sites of about 30 departments | Scores each site, tags each file | Dashboard and Excel workbook. It has its own guide |
 
 ## 7. Libraries and functions
 

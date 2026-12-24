@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#DCE9E7">
+<title>SharePoint Governance Report</title>
+<link rel="stylesheet" href="report/page/dashboard.css">
+<link rel="stylesheet" href="app/demo.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+
+
+<div class="topbar">
+  <div>
+    <div class="topbar-title">SHAREPOINT GOVERNANCE REPORT</div>
+    <div class="topbar-sub" id="topbarSub">All departments · Metadata compliance, folder structure, uploads, site health</div>
+  </div>
+  <div class="topbar-meta" style="text-align:right">
+    <div class="demo"><button type="button" id="tour">▶ Guided tour</button><a href="sample-output/governance_report.xlsx" download>Excel report</a><a href="https://github.com/nourhanshaaban233-hub/sharepoint-m365-business-apps/tree/main/sharepoint-governance-report">Code and guide</a></div>
+    <div><span id="genTime"></span> · invented company, sample data</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <label for="deptSel">Department:</label>
+  <select id="deptSel" onchange="applyAll()"><option value="all">All departments</option></select>
+
+  <label for="statusSel">Status:</label>
+  <select id="statusSel" onchange="applyAll()">
+    <option value="all">All statuses</option>
+    <option value="Active">Active</option>
+    <option value="Inactive">Inactive</option>
+  </select>
+
+  <label for="periodSel">Period:</label>
+  <select id="periodSel" onchange="applyAll()">
+    <option value="all">All periods</option>
+    <option value="Before Uploader">Before Uploader</option>
+    <option value="After Uploader (Automated)">After Uploader</option>
+  </select>
+
+  <label for="riskSel">Risk:</label>
+  <select id="riskSel" onchange="applyAll()">
+    <option value="all">All risk levels</option>
+    <option value="Critical">Critical</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+  </select>
+
+  <div class="date-filter">
+    <label for="dateFrom">From:</label>
+    <input type="date" id="dateFrom" onchange="applyAll()">
+    <label for="dateTo">To:</label>
+    <input type="date" id="dateTo" onchange="applyAll()">
+  </div>
+
+  <button onclick="resetFilters()">Reset All</button>
+  <span id="filterInfo"></span>
+</div>
+
+<div class="tabs">
+  <button type="button" class="tab active" onclick="switchTab('overview',this)">Overview</button>
+  <button type="button" class="tab" onclick="switchTab('charts',this)">Charts</button>
+  <button type="button" class="tab" onclick="switchTab('compliance',this)">Compliance</button>
+  <button type="button" class="tab" onclick="switchTab('folders',this)">Folders</button>
+  <button type="button" class="tab" onclick="switchTab('uploads',this)">Uploads</button>
+  <button type="button" class="tab" onclick="switchTab('sites',this)">Site Health</button>
+  <button type="button" class="tab" onclick="switchTab('tagging',this)">File Tagging</button>
+</div>
+
+<div id="panel-overview" class="panel active">
+  <div class="note" id="problems" hidden></div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="section-title">Site Performance Overview</div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart1"></div><div class="chart-desc">Average metadata compliance % per department. Target: 80% or more.</div></div>
+    <div class="chart-card"><div id="chart3"></div><div class="chart-desc">Truly empty folders per department.</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart2"></div><div class="chart-desc">Active vs Inactive sites. Active = has tracked users.</div></div>
+    <div class="chart-card"><div id="chart4"></div><div class="chart-desc">Total files audited before vs after automated uploader.</div></div>
+  </div>
+</div>
+
+<div id="panel-charts" class="panel">
+  <div class="section-title">Risk &amp; File Distribution</div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart5"></div><div class="chart-desc">Top 15 sites by risk score.</div></div>
+    <div class="chart-card"><div id="chart6"></div><div class="chart-desc">Top 10 sites by total file count.</div></div>
+  </div>
+  <div class="section-title">Upload Activity Trend &amp; Department Analysis</div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart7"></div><div class="chart-desc">Monthly uploader submissions trend.</div></div>
+    <div class="chart-card"><div id="chart8"></div><div class="chart-desc">Compliance before/after uploader by department.</div></div>
+  </div>
+  <div class="section-title">Department Overview</div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart9"></div><div class="chart-desc">Active vs Inactive sites per department.</div></div>
+    <div class="chart-card"><div id="chart10"></div><div class="chart-desc">Top 10 sites with most empty folders.</div></div>
+  </div>
+  <div class="section-title">Risk Score per Department</div>
+  <div class="chart-grid single">
+    <div class="chart-card"><div id="chart11"></div><div class="chart-desc">Sites per risk level by department, and the average risk score as a line.</div></div>
+  </div>
+  <div class="section-title">Members &amp; Visitors</div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart12"></div><div class="chart-desc">Total members, owners, visitors per department.</div></div>
+    <div class="chart-card"><div id="chart13"></div><div class="chart-desc">Top 10 sites by page visits.</div></div>
+  </div>
+  <div class="section-title">Quick Links, Dashboards &amp; Compliance Breakdown</div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart14"></div><div class="chart-desc">Quick links and dashboards count per department.</div></div>
+    <div class="chart-card"><div id="chart15"></div><div class="chart-desc">Fully compliant vs files needing work per department.</div></div>
+  </div>
+</div>
+
+<div id="panel-compliance" class="panel">
+  <div class="tbl-wrap">
+    <div class="tbl-head">Metadata Compliance — Department × Period <span class="tbl-count" id="compCount"></span></div>
+    <div id="compTable"></div>
+  </div>
+</div>
+
+<div id="panel-folders" class="panel">
+  <div class="tbl-wrap">
+    <div class="tbl-head">Folder Structure <span class="tbl-count" id="folderCount"></span></div>
+    <div id="foldersTable"></div>
+  </div>
+</div>
+
+<div id="panel-uploads" class="panel">
+  <div class="tbl-wrap">
+    <div class="tbl-head">Upload Submissions — Department × Month <span class="tbl-count" id="uploadCount"></span></div>
+    <div id="uploadsTable"></div>
+  </div>
+</div>
+
+<div id="panel-sites" class="panel">
+  <div class="tbl-wrap">
+    <div class="tbl-head">Site Health Overview <span class="tbl-hint">Select a score to see how it is made</span> <span class="tbl-count" id="siteCount"></span></div>
+    <div id="sitesTable"></div>
+  </div>
+</div>
+
+<div id="panel-tagging" class="panel">
+  <div class="kpi-grid" id="tagKpi"></div>
+  <div class="section-title">Try a file name</div>
+  <div class="try">
+    <label>File name <input id="tryName" type="text" spellcheck="false" autocomplete="off" value="Weekly_Stock-Control Report W12.xlsx"></label>
+    <label>Folder <select id="tryFolder"></select></label>
+    <div class="try-samples" id="trySamples"></div>
+    <ol class="try-steps" id="trySteps"></ol>
+  </div>
+  <div class="section-title">Plan, Do, Check, Act</div>
+  <div class="chart-grid single"><div class="chart-card"><div id="chart16"></div><div class="chart-desc">Files of the year by phase, for each department.</div></div></div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart17"></div><div class="chart-desc">Share of each phase.</div></div>
+    <div class="chart-card"><div id="chart18"></div><div class="chart-desc">Process, taken from the folder tag.</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><div id="chart19"></div><div class="chart-desc">Which rule gave the tag. "No match" files show which words to add next.</div></div>
+    <div class="chart-card"><div id="chart20"></div><div class="chart-desc">File type, from the extension.</div></div>
+  </div>
+  <div class="tbl-wrap" id="progressWrap">
+    <div class="tbl-head">Tagging Progress: folders with a process tag <span class="tbl-count" id="progressCount"></span></div>
+    <div id="progressTable"></div>
+  </div>
+  <div class="tbl-wrap" id="filesWrap">
+    <div class="tbl-head">Tagged Files
+      <span class="tbl-tools"><input id="fileSearch" type="search" placeholder="Search name, site or word" aria-label="Search tagged files"><select id="filePhase" aria-label="Phase"><option value="all">All phases</option></select></span>
+      <span class="tbl-count" id="filesCount"></span></div>
+    <div id="filesTable"></div>
+  </div>
+</div>
+
+<dialog id="siteCard" aria-labelledby="siteCardTitle"><div id="siteCardBody"></div></dialog>
+
+<script src="app/data.js"></script>
+<script src="report/page/charts.js"></script>
+<script src="report/page/dashboard.js"></script>
+<script src="tour.js"></script>
+<script src="app/tour-steps.js"></script>
+</body>
+</html>
