@@ -46,6 +46,20 @@ flowchart LR
 | **Validate** | Confirms the target library exists (`verifyLibraryExists`) and that the file isn't already there |
 | **Upload** | `_api/contextinfo` digest → upload → `updateFileMetadata` in one go |
 
+## The newer version: Smart Content Hub
+
+The uploader is now part of the [Department Workspace Homepage](../../department-workspace-homepage/README.md). The code in this folder is the first version, which works as a page of its own.
+
+| | First version (this folder) | Smart Content Hub |
+|---|---|---|
+| **Where** | A page of its own, or a dialog from the library button | On the homepage of every department |
+| **Report list** | Report Calendar Reference list in SharePoint | Report reference in Dataverse, for the user's department |
+| **After the upload** | Shows the status and a link | Also records the submission as on time or late |
+| **From the calendar** | Not connected | A **Submit** button opens the uploader with the report already chosen |
+| **Other actions** | Upload only | Request a folder, set up or change a report, approvals, manage reports |
+
+**[▶ Try it in the homepage demo](https://nourhanshaaban233-hub.github.io/sharepoint-m365-business-apps/department-workspace-homepage/prototype.html)**
+
 ## How it connects
 
 - **[SPFx Upload button](../../spfx/custom-upload-command-set/README.md)** opens this page in a dialog from any document library.
