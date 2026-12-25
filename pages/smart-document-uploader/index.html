@@ -1288,7 +1288,7 @@
             showStatus('<i class="fas fa-circle-notch fa-spin"></i> Loading report types...', "");
             
             $.ajax({
-                url: fixedSiteUrl + "/_api/web/lists/getbytitle('Report Calendar Reference')/items?" + 
+                url: fixedSiteUrl + "/_api/web/lists/getbytitle('Report Dates')/items?" + 
                      "$select=ID,ReportID,ReportName,DocumentLibrary,Site,PDCATEST,FileType&$filter=Site eq '" + encodeURIComponent(currentSubsite) + "'",
                 type: "GET",
                 headers: { 

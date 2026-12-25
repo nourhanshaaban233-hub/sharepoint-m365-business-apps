@@ -163,7 +163,7 @@ flowchart TB
 
 ## 3 · Smart Document Uploader
 
-Users drop a file. The page **guesses which report it is** by fuzzy-matching the file name against the *Report Calendar Reference* list, shows a confidence indicator, builds the standard file name and metadata, checks for duplicates, then uploads to the right library through the SharePoint REST API. The SPFx command set puts this uploader behind an **Upload** button in every library.
+Users drop a file. The page **guesses which report it is** by fuzzy-matching the file name against the *Report Dates* list, shows a confidence indicator, builds the standard file name and metadata, checks for duplicates, then uploads to the right library through the SharePoint REST API. The SPFx command set puts this uploader behind an **Upload** button in every library.
 
 ## 4 · Governance Compliance Calendar
 

@@ -40,7 +40,7 @@ flowchart LR
 
 | Step | Detail |
 |---|---|
-| **Detect** | Each part of the file name is fuzzy-matched against report types from the *Report Calendar Reference* list and against month names, so `budget_mar25 v2.xlsx` still resolves |
+| **Detect** | Each part of the file name is fuzzy-matched against report types from the *Report Dates* list and against month names, so `budget_mar25 v2.xlsx` still resolves |
 | **Show confidence** | A colour badge next to each guessed field tells the user how sure the match is. Anything can be corrected in the dropdowns |
 | **Standardise** | Builds the official file name and metadata from the chosen values |
 | **Validate** | Confirms the target library exists (`verifyLibraryExists`) and that the file isn't already there |
@@ -53,7 +53,7 @@ The uploader is now part of the [Department Workspace Homepage](../../department
 | | First version (this folder) | Smart Content Hub |
 |---|---|---|
 | **Where** | A page of its own, or a dialog from the library button | On the homepage of every department |
-| **Report list** | Report Calendar Reference list in SharePoint | Report reference in Dataverse, for the user's department |
+| **Report list** | Report Dates list in SharePoint | Report reference in Dataverse, for the user's department |
 | **After the upload** | Shows the status and a link | Also records the submission as on time or late |
 | **From the calendar** | Not connected | A **Submit** button opens the uploader with the report already chosen |
 | **Other actions** | Upload only | Request a folder, set up or change a report, approvals, manage reports |
